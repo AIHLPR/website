@@ -259,6 +259,33 @@
   .footer a:hover { color: var(--white); }
   .footer-bottom { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
 
+  /* Pricing */
+  .offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 22px 26px; margin-bottom: 28px; border-radius: 14px; background: var(--c); color: var(--white); }
+  .offer .label-mono { color: rgba(255,255,255,0.75); margin-bottom: 6px; }
+  .offer .label-mono .dot { background: var(--white); }
+  .offer h3 { color: var(--white); font-size: clamp(20px, 2.2vw, 26px); }
+  .offer .btn { background: var(--white); border-color: var(--white); color: var(--c); }
+  .offer .btn:hover { background: var(--c-soft); border-color: var(--c-soft); }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  @media (max-width: 1060px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .plans { grid-template-columns: 1fr; } }
+  .plan { position: relative; display: flex; flex-direction: column; padding: 26px 24px; border: 1px solid var(--hairline-strong); border-radius: 14px; background: var(--white); transition: border-color 180ms var(--ease); }
+  .plan:hover { border-color: var(--ink-muted); }
+  .plan.is-featured { border: 2px solid var(--c); padding: 25px 23px; box-shadow: 0 30px 60px -44px rgba(37,99,235,0.6); }
+  .plan-tag { position: absolute; top: -12px; left: 22px; padding: 3px 10px; border-radius: 999px; background: var(--c); color: var(--white); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .plan h3 { font-size: 20px; margin-bottom: 6px; }
+  .plan .for { font-size: 14px; line-height: 1.5; color: var(--ink-muted); margin-bottom: 18px; min-height: 42px; }
+  .plan .price { font-family: var(--font-display); font-weight: 600; font-size: 34px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+  .plan .price small { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); margin-left: 4px; }
+  .plan .price s { font-size: 18px; color: var(--ink-muted); font-weight: 500; margin-left: 8px; }
+  .plan .sub { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); letter-spacing: 0.04em; margin: 8px 0 20px; min-height: 17px; }
+  .plan.is-featured .sub { color: var(--c); }
+  .plan ul { list-style: none; margin: 0 0 24px; padding: 18px 0 0; border-top: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 9px; }
+  .plan li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+  .plan li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 2px; border-radius: 2px; background: var(--c); }
+  .plan .btn { margin-top: auto; justify-content: center; padding: 12px 18px; font-size: 14px; }
+  .plans-note { margin-top: 22px; font-size: 13.5px; color: var(--ink-muted); }
+
   /* Fade-in */
   .reveal { opacity: 0; transition: opacity 450ms var(--ease); }
   .reveal.is-in { opacity: 1; }
@@ -279,6 +306,7 @@
     </div>
     <div class="nav-links">
       <a href="#how" class="hide-sm">How it works</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
       <a href="#aihlpr" class="hide-sm">AIHLPR</a>
       <a href="#book" class="cta">Book a call &rarr;</a>
     </div>
@@ -294,12 +322,12 @@
       <div>
         <div class="hero-rule"></div>
         <div class="isync" aria-label="InfraSync"><svg aria-hidden="true" style="color:var(--c)"><use href="#chev"/></svg>nfra<b>S</b>ync</div>
-        <div><span class="label-mono"><span class="dot"></span>Great to meet you at Cloud Expo</span></div>
+        <div><span class="label-mono"><span class="dot"></span>Cloud Expo offer &middot; Growth free for 30 days</span></div>
         <h1>Your cloud, watched <em>24/7.</em></h1>
         <p class="standfirst">One read-only connection. Every resource, every change, every cost, and the fix written for you. <strong>Up to 35% off the monthly cloud bill.</strong></p>
         <div class="btn-row">
           <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#pricing">See pricing</a>
         </div>
         <div class="hero-facts">
           <span>Read-only by design</span>
@@ -410,7 +438,7 @@
           <span class="label-mono"><span class="dot"></span>Who it's for</span>
           <h2>From the first engineer to the platform team.</h2>
         </div>
-        <div class="s-lead"><p>Plans start from $53 per connected account a month. AWS today for Terraform, drift and cost; Google Cloud for cost, with Azure next.</p></div>
+        <div class="s-lead"><p>AWS today for Terraform, drift and cost. Google Cloud for cost, with Azure next.</p></div>
       </div>
       <table class="who">
         <thead><tr><th>Team</th><th>Where they are</th><th>What InfraSync gives them</th></tr></thead>
@@ -421,6 +449,88 @@
           <tr class="reveal"><td>Teams facing SOC 2 or ISO 27001</td><td>"Show us the approved state and who changed what."</td><td>Versioned baselines and a 90-day log, already there when the questionnaire arrives.</td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="block is-surface" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Pricing</span>
+          <h2>Simple plans, priced per month.</h2>
+        </div>
+        <div class="s-lead"><p>Every plan connects read-only and generates Terraform from your live account. Pay monthly, or yearly at the same rate with nothing to renegotiate.</p></div>
+      </div>
+
+      <div class="offer reveal">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Cloud Expo offer</span>
+          <h3>Growth free for 30 days. No card needed.</h3>
+        </div>
+        <a class="btn" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim it on an onboarding call &rarr;</a>
+      </div>
+
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>Starter</h3>
+          <p class="for">For a first look at one account.</p>
+          <div class="price">$53<small>/ mo</small></div>
+          <div class="sub">&#8377;4,999 / mo</div>
+          <ul>
+            <li>1 AWS account, 1 user</li>
+            <li>5 scans a month</li>
+            <li>Core services: EC2, S3, VPC, RDS, IAM and more</li>
+            <li>Terraform and state files to download</li>
+            <li>Email support</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://infrasync.app/subscribe?plan=starter" target="_blank" rel="noopener">Start with Starter</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Pro</h3>
+          <p class="for">For a small team on one account.</p>
+          <div class="price">$158<small>/ mo</small></div>
+          <div class="sub">&#8377;14,999 / mo</div>
+          <ul>
+            <li>1 AWS account, 5 users with roles</li>
+            <li>Unlimited scans, 30 days of history</li>
+            <li>Adds EKS, ECS, Lambda, CloudFront and more</li>
+            <li>GitHub pull requests and S3 remote state</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://infrasync.app/subscribe?plan=pro" target="_blank" rel="noopener">Start with Pro</a>
+        </div>
+        <div class="plan is-featured reveal">
+          <span class="plan-tag">30 days free</span>
+          <h3>Growth</h3>
+          <p class="for">For teams who want the cloud watched around the clock.</p>
+          <div class="price">$0<small>for 30 days</small></div>
+          <div class="sub">then $421 / mo &middot; &#8377;39,999 / mo</div>
+          <ul>
+            <li>4 cloud accounts, unlimited users</li>
+            <li>Automatic and live drift alerts</li>
+            <li>Every service, including Redshift, MSK, WAF</li>
+            <li>AI insights and remediation plans</li>
+            <li>Audit log and 1 year of history</li>
+            <li>Onboarding help, chat support, 99.5% uptime SLA</li>
+          </ul>
+          <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book onboarding &rarr;</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Enterprise</h3>
+          <p class="for">For many accounts and custom needs.</p>
+          <div class="price">Custom</div>
+          <div class="sub">&nbsp;</div>
+          <ul>
+            <li>5 or more cloud accounts</li>
+            <li>Everything in Growth</li>
+            <li>Custom history and limits</li>
+            <li>A plan shaped around your team</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Talk to us</a>
+        </div>
+      </div>
+      <p class="plans-note">Prices per month, excluding tax. US dollar prices are rounded from the rupee price. The Cloud Expo offer is for new organisations and is set up with you on the onboarding call.</p>
     </div>
   </section>
 
@@ -460,7 +570,7 @@
   </section>
 
   <!-- Book -->
-  <section class="block is-surface" id="book">
+  <section class="block" id="book">
     <div class="container">
       <div class="section-head">
         <div>
@@ -476,7 +586,7 @@
           <ul>
             <li>We connect your first AWS or Google Cloud account together, read-only.</li>
             <li>You see your full inventory, open drift and first savings on the call.</li>
-            <li>We agree the alerts and schedules that suit your team.</li>
+            <li>We switch on your 30-day Growth trial, no card needed.</li>
           </ul>
           <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book onboarding &rarr;</a>
         </div>
