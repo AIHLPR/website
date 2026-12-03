@@ -287,6 +287,10 @@
   .plan li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
   .plan li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 2px; border-radius: 2px; background: var(--c); }
   .plan .btn { margin-top: auto; justify-content: center; padding: 12px 16px; font-size: 14px; white-space: normal; text-align: center; }
+  .plan .fit { margin: -4px 0 18px; padding: 10px 12px; border-radius: 10px; background: var(--c-soft); }
+  .plan .fit span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+  .plan .fit b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 16px; color: var(--c); letter-spacing: -0.01em; margin-top: 2px; }
+  @media (min-width: 1181px) { .plan .for { min-height: 63px; } }
   .plan .was { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
   .plans-note { margin-top: 22px; font-size: 13.5px; color: var(--ink-muted); }
 
@@ -480,6 +484,7 @@
         <div class="plan is-free reveal">
           <h3>Free</h3>
           <p class="for">Try it on one account, on your own.</p>
+          <div class="fit"><span>Popular for cloud spend</span><b>Up to $1k / mo</b></div>
           <div class="price">$0<small>/ mo</small></div>
           <div class="sub">Sign up and explore</div>
           <ul>
@@ -493,6 +498,7 @@
         <div class="plan reveal">
           <h3>Starter</h3>
           <p class="for">For a first look at one account.</p>
+          <div class="fit"><span>Popular for cloud spend</span><b>Up to $5k / mo</b></div>
           <div class="price">$55<small>/ mo</small></div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
@@ -506,6 +512,7 @@
         <div class="plan reveal">
           <h3>Pro</h3>
           <p class="for">For a small team on one account.</p>
+          <div class="fit"><span>Popular for cloud spend</span><b>Up to $20k / mo</b></div>
           <div class="price">$160<small>/ mo</small></div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
@@ -517,10 +524,10 @@
           </ul>
           <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim offer</a>
         </div>
-        <div class="plan is-featured reveal">
-          <span class="plan-tag">Recommended</span>
+        <div class="plan reveal">
           <h3>Growth</h3>
           <p class="for">For teams who want the cloud watched around the clock.</p>
+          <div class="fit"><span>Popular for cloud spend</span><b>Up to $75k / mo</b></div>
           <div class="price">$425<small>/ mo</small></div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
@@ -531,11 +538,12 @@
             <li>Audit log and 1 year of history</li>
             <li>Onboarding help, chat support, 99.5% uptime SLA</li>
           </ul>
-          <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim offer &rarr;</a>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim offer</a>
         </div>
         <div class="plan reveal">
           <h3>Enterprise</h3>
           <p class="for">For many accounts and custom needs.</p>
+          <div class="fit"><span>Popular for cloud spend</span><b>$75k+ / mo</b></div>
           <div class="price">Custom</div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
@@ -547,7 +555,7 @@
           <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Talk to us</a>
         </div>
       </div>
-      <p class="plans-note">Prices per month in US dollars, excluding tax. The first month free is exclusive to Cloud Expo participants and new organisations, on any paid plan. We set it up with you on the onboarding call. Upgrade, downgrade or change your plan any time.</p>
+      <p class="plans-note">Prices per month in US dollars, excluding tax. Cloud spend is your monthly AWS or Google Cloud bill, as a guide to the plan that fits. The first month free is exclusive to Cloud Expo participants and new organisations, on any paid plan. We set it up with you on the onboarding call. Upgrade, downgrade or change your plan any time.</p>
     </div>
   </section>
 
