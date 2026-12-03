@@ -135,6 +135,8 @@
   .hero .standfirst { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-soft); line-height: 1.5; max-width: 52ch; margin-bottom: 32px; }
   .hero .standfirst strong { color: var(--ink); }
   .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; }
+  .azure-note { margin: 22px 0 0; font-size: 15px; color: var(--ink-soft); }
+  .azure-note a { color: var(--c); font-weight: 500; border-bottom: 1px solid currentColor; }
   .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
   .hero-facts span::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--c); }
 
@@ -187,6 +189,17 @@
   .step .label-mono { color: var(--c); margin-bottom: 16px; }
   .step h3 { font-size: 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
   .step h3 svg { width: 12px; height: 16px; }
+
+  /* MSP + hosters */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+  .duo-card { display: flex; flex-direction: column; padding: clamp(26px, 3vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); }
+  .duo-card .label-mono { margin-bottom: 14px; }
+  .duo-card h3 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 14px; }
+  .duo-card ul { margin: 0 0 26px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .duo-card li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55; }
+  .duo-card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 2px; border-radius: 2px; background: var(--c); }
+  .duo-card .btn { margin-top: auto; align-self: flex-start; white-space: normal; }
 
   /* Features */
   .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; }
@@ -314,6 +327,7 @@
     </div>
     <div class="nav-links">
       <a href="#how" class="hide-sm">How it works</a>
+      <a href="#msp" class="hide-sm">For MSPs</a>
       <a href="#pricing" class="hide-sm">Pricing</a>
       <a href="#aihlpr" class="hide-sm">AIHLPR</a>
       <a href="#book" class="cta">Book a call &rarr;</a>
@@ -335,12 +349,13 @@
         <p class="standfirst">One read-only connection. Every resource, every change, every cost, and the fix written for you. <strong>Up to 35% off the monthly cloud bill.</strong></p>
         <div class="btn-row">
           <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
-          <a class="btn btn-ghost" href="#pricing">See pricing</a>
+          <a class="btn btn-ghost" href="#aihlpr">Book an intro with AIHLPR</a>
         </div>
+        <p class="azure-note">On Microsoft Azure? <a href="mailto:brinda@moralitybytes.eu?subject=Azure%20early%20access%20(Cloud%20Expo)&amp;body=Company%3A%0AHow%20many%20Azure%20subscriptions%20(yours%20or%20your%20clients)%3A%0A">Join Azure early access &rarr;</a></p>
         <div class="hero-facts">
           <span>Read-only by design</span>
-          <span>AWS + Google Cloud</span>
-          <span>Live in an afternoon</span>
+          <span>AWS &amp; Google Cloud today</span>
+          <span>Azure in early access</span>
         </div>
       </div>
 
@@ -351,7 +366,7 @@
           <div class="pv-list">
             <div class="pv-row">
               <span class="ic" style="background:var(--red)"></span>
-              <div><b>Port 22 opened on sg-app-prod</b><p>Changed in the console 40 seconds ago, outside the approved baseline.</p></div>
+              <div><b>Database resized outside the approved setup</b><p>Changed by hand 40 seconds ago. Adds about $1,140 a month.</p></div>
               <div class="act"><em class="on">Revert</em><em>Approve</em></div>
             </div>
             <div class="pv-row">
@@ -366,7 +381,7 @@
             </div>
           </div>
           <div class="pv-save">
-            <div class="num"><small>Identified monthly savings</small>&euro;3,280</div>
+            <div class="num"><small>Identified monthly savings</small>$3,280</div>
             <div class="pv-bars">
               <div>Right-sizing<span style="--w:78%"></span></div>
               <div>Idle compute<span style="--w:56%"></span></div>
@@ -387,14 +402,14 @@
           <h2>Capture, watch, save.</h2>
         </div>
         <div class="s-lead">
-          <p>InfraSync is one AI layer above your cloud accounts. It brings MLOps, DevOps and FinOps together, so the inventory, the code, the changes and the bill finally tell the same story.</p>
+          <p>InfraSync is one AI layer above your cloud accounts. It shows what is running, what changed and what it costs, in plain English, so your team and your clients see the same picture.</p>
         </div>
       </div>
       <div class="steps">
         <div class="step reveal">
           <span class="label-mono">01 · Morning</span>
           <h3>Capture</h3>
-          <p>Connect an AWS account with a read-only role. InfraSync reads every resource in every region and writes it down as clean Terraform, which you approve as your baseline.</p>
+          <p>Connect a cloud account with read-only access. InfraSync maps every resource in every region and documents it as code, which you approve as your starting point.</p>
         </div>
         <div class="step reveal">
           <span class="label-mono">02 · Every day after</span>
@@ -410,9 +425,44 @@
 
       <div class="numbers">
         <div class="reveal"><b>Up to 35%</b><span>off monthly infrastructure spend</span></div>
-        <div class="reveal"><b>~40 sec</b><span>from a console change to an alert in your inbox</span></div>
+        <div class="reveal"><b>~40 sec</b><span>from a change in the cloud to an alert in your inbox</span></div>
         <div class="reveal"><b>1</b><span>read-only connection feeds every job</span></div>
         <div class="reveal"><b>90 days</b><span>of change history, ready for the next security questionnaire</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MSPs and hosters -->
+  <section class="block" id="msp">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>For IT providers and hosters</span>
+          <h2>A new service for your clients, from one read-only scan.</h2>
+        </div>
+        <div class="s-lead"><p>Most of your clients run something in the cloud, and few look closely at the bill. InfraSync gives you the facts to start that conversation.</p></div>
+      </div>
+      <div class="duo">
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>For MSPs</span>
+          <h3>Every client account in one view.</h3>
+          <ul>
+            <li>One organisation, many client accounts, each with its own schedule and alert list.</li>
+            <li>A savings report you can take to your client: idle resources, oversized machines, things nobody switched off.</li>
+            <li>Turn it into a monthly cost check you charge for.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Get a free scan of one client account &rarr;</a>
+        </div>
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>For hosters</span>
+          <h3>Moving clouds? Map it first.</h3>
+          <ul>
+            <li>See everything a customer runs, documented as code, before the move starts.</li>
+            <li>Know what it costs today and where money is wasted.</li>
+            <li>Your migration plan and your sales argument in one: here is what you run, what you pay, and what it would cost with us.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book a migration scan &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -429,9 +479,9 @@
       </div>
       <div class="features">
         <div class="feature reveal"><div class="quote">"I finally know what's in the account."</div><p>One scan across every region and service, with a resource count per service.</p></div>
-        <div class="feature reveal"><div class="quote">"The Terraform is real now."</div><p>Generated from the live account, pinned versions, encrypted state backend, opened as a pull request you merge.</p></div>
-        <div class="feature reveal"><div class="quote">"Nothing changes without someone saying yes."</div><p>Every drift item stays open until a person approves, reverts or ignores it. CI roles are filtered out, so no false alarms.</p></div>
-        <div class="feature reveal"><div class="quote">"I heard about it in seconds."</div><p>Live drift through CloudTrail and EventBridge, batched to one email per change burst. One apply is one alert.</p></div>
+        <div class="feature reveal"><div class="quote">"The Terraform is real now."</div><p>Your setup documented as Terraform code, generated from the live account and handed over as a change you approve.</p></div>
+        <div class="feature reveal"><div class="quote">"Nothing changes without someone saying yes."</div><p>Every change stays open until a person approves, reverts or ignores it. Your own automation is filtered out, so no false alarms.</p></div>
+        <div class="feature reveal"><div class="quote">"I heard about it in seconds."</div><p>Live alerts within seconds, grouped so one deployment is one email. On AWS this runs through CloudTrail and EventBridge.</p></div>
         <div class="feature reveal"><div class="quote">"The cost review was honest."</div><p>Findings grouped by what they need from you, ordered by severity, and marked unpriced when there is no credible figure.</p></div>
         <div class="feature reveal"><div class="quote">"The auditor got a link."</div><p>Versioned baselines, every decision and a 90-day log of who did what, in one place for SOC 2 and ISO 27001.</p></div>
       </div>
@@ -446,14 +496,15 @@
           <span class="label-mono"><span class="dot"></span>Who it's for</span>
           <h2>From the first engineer to the platform team.</h2>
         </div>
-        <div class="s-lead"><p>AWS today for Terraform, drift and cost. Google Cloud for cost, with Azure next.</p></div>
+        <div class="s-lead"><p>AWS today for code, changes and cost. Google Cloud for cost. Azure cost analysis is in early access: <a href="mailto:brinda@moralitybytes.eu?subject=Azure%20early%20access%20(Cloud%20Expo)&amp;body=Company%3A%0AHow%20many%20Azure%20subscriptions%20(yours%20or%20your%20clients)%3A%0A" style="color:var(--c);border-bottom:1px solid currentColor">ask to join</a>.</p></div>
       </div>
       <table class="who">
         <thead><tr><th>Team</th><th>Where they are</th><th>What InfraSync gives them</th></tr></thead>
         <tbody>
+          <tr class="reveal"><td>IT providers and MSPs</td><td>Clients in the cloud, and nobody watching the bill closely.</td><td>One organisation, many client accounts, and a savings report you can share with each client.</td></tr>
+          <tr class="reveal"><td>Hosters and migration teams</td><td>A customer wants to move, and nobody knows exactly what runs where.</td><td>A full map of what runs and what it costs, documented as code, before the move starts.</td></tr>
           <tr class="reveal"><td>AI-native startups</td><td>Account set up by hand, credits running out, no infra specialist yet.</td><td>Terraform from one scan, cost findings in plain English, and the change log your first enterprise customer will ask for.</td></tr>
-          <tr class="reveal"><td>Platform and DevOps leads</td><td>Console changes keep breaking the Terraform; the monthly review is manual.</td><td>A baseline with approve, revert or ignore on every change, and live alerts that skip your CI roles.</td></tr>
-          <tr class="reveal"><td>Agencies and MSPs</td><td>The same review, across many client accounts.</td><td>One organisation, many accounts, with schedules and alert lists per account.</td></tr>
+          <tr class="reveal"><td>Platform and DevOps leads</td><td>Hand-made changes keep breaking the Terraform; the monthly review is manual.</td><td>A baseline with approve, revert or ignore on every change, and live alerts that skip your own automation.</td></tr>
           <tr class="reveal"><td>Teams facing SOC 2 or ISO 27001</td><td>"Show us the approved state and who changed what."</td><td>Versioned baselines and a 90-day log, already there when the questionnaire arrives.</td></tr>
         </tbody>
       </table>
@@ -488,7 +539,7 @@
           <div class="price">$0<small>/ mo</small></div>
           <div class="sub">Sign up and explore</div>
           <ul>
-            <li>1 AWS account, 1 user</li>
+            <li>1 cloud account, 1 user</li>
             <li>2 scans a month</li>
             <li>Core services: EC2, S3, VPC, RDS, IAM and more</li>
             <li>Terraform and state files to download</li>
@@ -502,7 +553,7 @@
           <div class="price">$55<small>/ mo</small></div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
-            <li>1 AWS account, 1 user</li>
+            <li>1 cloud account, 1 user</li>
             <li>5 scans a month, 7 days of history</li>
             <li>Core services</li>
             <li>Email support</li>
@@ -516,7 +567,7 @@
           <div class="price">$160<small>/ mo</small></div>
           <div class="sub">First month free with Cloud Expo</div>
           <ul>
-            <li>1 AWS account, 5 users with roles</li>
+            <li>1 cloud account, 5 users with roles</li>
             <li>Unlimited scans, 30 days of history</li>
             <li>Adds EKS, ECS, Lambda, CloudFront and more</li>
             <li>GitHub pull requests and S3 remote state</li>
@@ -555,7 +606,7 @@
           <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Talk to us</a>
         </div>
       </div>
-      <p class="plans-note">Prices per month in US dollars, excluding tax. Cloud spend is your monthly AWS or Google Cloud bill, as a guide to the plan that fits. The first month free is exclusive to Cloud Expo participants and new organisations, on any paid plan. We set it up with you on the onboarding call. Upgrade, downgrade or change your plan any time.</p>
+      <p class="plans-note">Prices per month in US dollars, excluding tax. Cloud spend is your monthly cloud bill, as a guide to the plan that fits. The first month free is exclusive to Cloud Expo participants and new organisations, on any paid plan. We set it up with you on the onboarding call. Upgrade, downgrade or change your plan any time.</p>
     </div>
   </section>
 
@@ -609,7 +660,7 @@
           <span class="label-mono"><span class="dot"></span>InfraSync</span>
           <h3>Onboarding call</h3>
           <ul>
-            <li>We connect your first AWS or Google Cloud account together, read-only.</li>
+            <li>We connect your first cloud account together, read-only: AWS or Google Cloud today, Azure in early access.</li>
             <li>You see your full inventory, open drift and first savings on the call.</li>
             <li>As a Cloud Expo participant, your first month is free on any plan. Change or downgrade any time.</li>
           </ul>
