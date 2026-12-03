@@ -253,6 +253,7 @@
 
   /* Book */
   .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .book-grid.is-single { grid-template-columns: minmax(0, 760px); }
   @media (max-width: 760px) { .book-grid { grid-template-columns: 1fr; } }
   .book-card { padding: clamp(28px, 3vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); display: flex; flex-direction: column; }
   .book-card.is-main { border-color: var(--c); box-shadow: 0 30px 60px -44px rgba(37,99,235,0.6); }
@@ -369,7 +370,6 @@
         <p class="standfirst">One read-only connection. Every resource, every change, every cost, and the fix written for you. <strong>Up to 35% off the monthly cloud bill.</strong></p>
         <div class="btn-row">
           <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
-          <a class="btn btn-ghost" href="#aihlpr">Book an intro with AIHLPR</a>
         </div>
         <p class="azure-note">On Microsoft Azure? <a href="#azure-early-access" data-open="azure">Join Azure early access &rarr;</a></p>
         <div class="hero-facts">
@@ -640,7 +640,7 @@
         </div>
         <div class="s-lead">
           <p>InfraSync is one example of what we do. AIHLPR is an AI transformation partner from Amsterdam: we design and deliver AI applications and intelligent workflows for scale-ups and established organisations, from one use case to the whole business.</p>
-          <p>If something you saw at Cloud Expo sparked an idea, we are happy to talk it through.</p>
+          <p>If something you saw at Cloud Expo sparked an idea, bring it to your onboarding call and we will talk it through.</p>
         </div>
       </div>
       <div class="svc">
@@ -658,7 +658,6 @@
         </a>
       </div>
       <div class="aihlpr-foot">
-        <a class="btn btn-ghost js-book" href="#book" data-topic="AIHLPR intro">Book an intro with AIHLPR &rarr;</a>
         <p><a href="/#work" style="border-bottom:1px solid rgba(255,255,255,0.3)">See our case studies</a></p>
       </div>
     </div>
@@ -670,11 +669,11 @@
       <div class="section-head">
         <div>
           <span class="label-mono"><span class="dot"></span>Next step</span>
-          <h2>Pick the call that fits.</h2>
+          <h2>Book your onboarding call.</h2>
         </div>
-        <div class="s-lead"><p>Both are free, 30 minutes, on video. Choose a time that suits you and we will send the invite straight away.</p></div>
+        <div class="s-lead"><p>Free, 30 minutes, on video. Choose a time that suits you and we will send the invite straight away.</p></div>
       </div>
-      <div class="book-grid">
+      <div class="book-grid is-single">
         <div class="book-card is-main">
           <span class="label-mono"><span class="dot"></span>InfraSync</span>
           <h3>Onboarding call</h3>
@@ -682,18 +681,9 @@
             <li>We connect your first cloud account together, read-only: AWS or Google Cloud today, Azure in early access.</li>
             <li>You see your full inventory, open drift and first savings on the call.</li>
             <li>As a Cloud Expo participant, your first month is free on any plan. Change or downgrade any time.</li>
+            <li>Have an AI idea beyond the cloud bill? Bring it along and we will talk it through.</li>
           </ul>
           <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book onboarding &rarr;</a>
-        </div>
-        <div class="book-card">
-          <span class="label-mono"><span class="dot" style="background:var(--ink)"></span>AIHLPR</span>
-          <h3>Intro call</h3>
-          <ul>
-            <li>Tell us where AI could help your business, or where a pilot has stalled.</li>
-            <li>We share how similar teams approached it and what it took.</li>
-            <li>You leave with a clear next step, whether or not we work together.</li>
-          </ul>
-          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book an intro &rarr;</a>
         </div>
       </div>
       <p class="book-alt">Prefer email? Write to <a href="mailto:brinda@aihlpr.com?subject=Cloud%20Expo%20follow-up">brinda@aihlpr.com</a>, or try InfraSync yourself at <a href="https://infrasync.app" target="_blank" rel="noopener">infrasync.app</a>.</p>
