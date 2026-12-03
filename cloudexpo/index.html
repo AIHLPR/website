@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Expo · InfraSync by AIHLPR</title>
+<meta name="description" content="Met us at Cloud Expo? InfraSync watches your cloud 24/7 from one read-only connection: every resource, every change, every cost, and the fix written for you. Book an onboarding call.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIHLPR">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="InfraSync at Cloud Expo · Your cloud, watched 24/7">
+<meta property="og:description" content="One read-only connection. Every resource, every change, every cost, and the fix written for you. Up to 35% off the cloud bill.">
+<meta property="og:url" content="https://aihlpr.com/cloudexpo/">
+<meta property="og:image" content="https://aihlpr.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InfraSync at Cloud Expo · Your cloud, watched 24/7">
+<meta name="twitter:description" content="One read-only connection. Every resource, every change, every cost, and the fix written for you.">
+<meta name="twitter:image" content="https://aihlpr.com/assets/og-image.png">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aihlpr.com/cloudexpo/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/aihlpr-logo.svg">
+
+<style>
+  :root {
+    --c:#2563EB; --c-soft:#EEF3FE;
+    --pink:#E91E63; --magenta:#CC418C; --purple:#9B59B6;
+    --lavender:#7E6CE0; --sky:#5794EA; --blue:#3478E5; --teal:#1D9E75;
+    --amber:#C77A12; --red:#D2343A;
+    --ink:#1F1F1F; --ink-soft:#4A4A4A; --ink-muted:#8A8A8A;
+    --white:#FFFFFF; --black:#0C0C0C;
+    --surface:#F8F8F6; --surface-2:#FAFAF8;
+    --hairline:rgba(31,31,31,0.10);
+    --hairline-strong:rgba(31,31,31,0.20);
+    --gradient: linear-gradient(90deg,#E91E63 0%,#CC418C 25%,#9B59B6 50%,#7E6CE0 70%,#5794EA 85%,#3478E5 100%);
+    --font-display:"Poppins", system-ui, sans-serif;
+    --font-body:"Roboto", system-ui, sans-serif;
+    --font-mono:"JetBrains Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(0.22, 1, 0.36, 1);
+    --container:1240px;
+    --gutter:clamp(20px, 4.5vw, 56px);
+    }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--white); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--white); }
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display); margin: 0;
+    letter-spacing: -0.025em; line-height: 1.1;
+    font-weight: 600; color: var(--ink); text-wrap: balance;
+  }
+  p { margin: 0 0 18px; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+  p b, p strong { color: var(--ink); font-weight: 600; }
+  .label-mono {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .label-mono .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--c); display: inline-block; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 999px;
+    font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    border: 1px solid var(--ink);
+    transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--c); border-color: var(--c); color: var(--white); }
+  .btn-primary:hover { background: #1D4FD0; border-color: #1D4FD0; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--white); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Nav */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-logo { display: inline-flex; align-items: center; gap: 12px; }
+  .nav-logo img { height: 22px; width: auto; }
+  .nav-crumb {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
+    border-left: 1px solid var(--hairline); padding-left: 14px; margin-left: 4px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-soft); }
+  .nav-links a { transition: color 180ms var(--ease); white-space: nowrap; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .cta {
+    padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px;
+    color: var(--ink); font-size: 13px;
+    transition: background 180ms var(--ease), color 180ms var(--ease);
+  }
+  .nav-links .cta:hover { background: var(--ink); color: var(--white); }
+  @media (max-width: 760px) {
+    .nav-crumb, .nav-links .hide-sm { display: none; }
+  }
+  main { padding-top: 64px; }
+
+  /* InfraSync wordmark */
+  .isync { display: inline-flex; align-items: center; gap: 2px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+  .isync svg { width: 0.62em; height: 0.78em; }
+  .isync b { color: var(--c); font-weight: 600; }
+
+  /* Hero */
+  .hero { padding: clamp(56px, 8vw, 120px) 0 clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--hairline); position: relative; overflow: hidden; }
+  .hero-chev { position: absolute; right: -6%; top: 0; height: 100%; width: auto; opacity: 1; pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-rule { height: 2px; width: 64px; border-radius: 999px; background: var(--gradient); margin-bottom: 26px; }
+  .hero .isync { font-size: 26px; margin-bottom: 26px; }
+  .hero .label-mono { color: var(--c); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(42px, 6.2vw, 78px); letter-spacing: -0.035em; line-height: 1.0; margin-bottom: 26px; }
+  .hero h1 em { font-style: normal; color: var(--c); }
+  .hero .standfirst { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-soft); line-height: 1.5; max-width: 52ch; margin-bottom: 32px; }
+  .hero .standfirst strong { color: var(--ink); }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; }
+  .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-facts span::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--c); }
+
+  /* Product preview */
+  .preview {
+    background: var(--white); border: 1px solid var(--hairline-strong); border-radius: 16px;
+    box-shadow: 0 40px 80px -48px rgba(37,99,235,0.45), 0 2px 0 rgba(31,31,31,0.02);
+    overflow: hidden; font-size: 13px;
+  }
+  .pv-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
+  .pv-bar i { width: 9px; height: 9px; border-radius: 999px; background: #E3E3E0; display: block; }
+  .pv-bar span { margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+  .pv-body { padding: 18px 20px 20px; }
+  .pv-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .pv-title h4 { font-size: 17px; }
+  .pv-title small { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .pv-list { border: 1px solid var(--hairline); border-radius: 10px; }
+  .pv-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; padding: 11px 14px; border-bottom: 1px solid var(--hairline); }
+  .pv-row:last-child { border-bottom: 0; }
+  .pv-row .ic { width: 10px; height: 10px; border-radius: 999px; margin-top: 6px; }
+  .pv-row b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 13.5px; color: var(--ink); line-height: 1.35; }
+  .pv-row p { font-size: 12px; line-height: 1.45; margin: 2px 0 0; color: var(--ink-muted); }
+  .pv-row .act { display: flex; gap: 6px; }
+  .pv-row .act em { font-style: normal; font-size: 11px; font-family: var(--font-mono); padding: 3px 8px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--ink-soft); }
+  .pv-row .act em.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .pv-save { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--hairline); border-radius: 10px; }
+  .pv-save .num { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.03em; line-height: 1; }
+  .pv-save .num small { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .pv-bars { display: flex; flex-direction: column; gap: 7px; }
+  .pv-bars div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: center; font-size: 11px; color: var(--ink-muted); }
+  .pv-bars div span { height: 6px; border-radius: 999px; background: var(--c-soft); position: relative; overflow: hidden; }
+  .pv-bars div span::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); border-radius: 999px; }
+  @media (max-width: 520px) { .pv-row .act { display: none; } .pv-row { grid-template-columns: 18px 1fr; } }
+
+  /* Sections */
+  section.block { padding: clamp(64px, 8vw, 112px) 0; border-bottom: 1px solid var(--hairline); }
+  section.block.is-surface { background: var(--surface-2); }
+  .section-head { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); margin-bottom: clamp(36px, 4vw, 56px); align-items: start; }
+  @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; gap: 16px; } }
+  .section-head .label-mono { margin-bottom: 14px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; max-width: 20ch; }
+  .section-head .s-lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--ink-soft); max-width: 56ch; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .step { padding: 28px 28px 8px 0; position: relative; }
+  .step + .step { padding-left: 28px; border-left: 1px solid var(--hairline); }
+  @media (max-width: 860px) { .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--hairline); } }
+  .step .label-mono { color: var(--c); margin-bottom: 16px; }
+  .step h3 { font-size: 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .step h3 svg { width: 12px; height: 16px; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; }
+  @media (max-width: 980px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
+  .feature { background: var(--white); padding: 28px 26px; transition: background 180ms var(--ease); }
+  .feature:hover { background: var(--surface-2); }
+  .feature .quote { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 12px; }
+  .feature .quote::before { content: ""; display: block; width: 18px; height: 2px; background: var(--c); margin-bottom: 18px; border-radius: 2px; }
+  .feature p { font-size: 14.5px; line-height: 1.6; }
+
+  /* Who */
+  .who { width: 100%; border-collapse: collapse; }
+  .who th, .who td { text-align: left; vertical-align: top; padding: 20px 18px 20px 0; border-bottom: 1px solid var(--hairline); }
+  .who th { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); border-bottom-color: var(--ink); padding-top: 0; }
+  .who td:first-child { font-family: var(--font-display); font-weight: 500; color: var(--ink); width: 30%; }
+  .who td { color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+  @media (max-width: 760px) {
+    .who thead { display: none; }
+    .who tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+    .who td { display: block; padding: 4px 0; border: 0; width: auto !important; }
+  }
+
+  /* Numbers strip */
+  .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--hairline); }
+  @media (max-width: 860px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .numbers b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.035em; line-height: 1; color: var(--ink); margin-bottom: 10px; }
+  .numbers span { font-size: 14px; color: var(--ink-soft); line-height: 1.5; display: block; max-width: 24ch; }
+
+  /* AIHLPR */
+  .aihlpr { background: var(--black); color: rgba(255,255,255,0.78); border-bottom: 0 !important; }
+  .aihlpr h2, .aihlpr h3 { color: var(--white); }
+  .aihlpr p { color: rgba(255,255,255,0.7); }
+  .aihlpr .label-mono { color: rgba(255,255,255,0.5); }
+  .aihlpr .label-mono .dot { background: var(--white); }
+  .aihlpr .s-lead { color: rgba(255,255,255,0.72); }
+  .aihlpr-rule { height: 2px; width: 100%; background: var(--gradient); }
+  .svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .svc { grid-template-columns: 1fr; } }
+  .svc a { display: block; padding: 28px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; transition: border-color 180ms var(--ease), background 180ms var(--ease); }
+  .svc a:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.03); }
+  .svc .label-mono { margin-bottom: 14px; }
+  .svc .label-mono .dot { background: var(--acc); }
+  .svc h3 { font-size: 22px; margin-bottom: 10px; }
+  .svc p { font-size: 15px; }
+  .svc .more { display: inline-block; margin-top: 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--white); }
+  .aihlpr .btn-ghost { border-color: rgba(255,255,255,0.6); color: var(--white); }
+  .aihlpr .btn-ghost:hover { background: var(--white); color: var(--ink); }
+  .aihlpr-foot { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .aihlpr-foot p { margin: 0; font-size: 14px; }
+
+  /* Book */
+  .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .book-grid { grid-template-columns: 1fr; } }
+  .book-card { padding: clamp(28px, 3vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); display: flex; flex-direction: column; }
+  .book-card.is-main { border-color: var(--c); box-shadow: 0 30px 60px -44px rgba(37,99,235,0.6); }
+  .book-card .label-mono { margin-bottom: 16px; }
+  .book-card h3 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 12px; }
+  .book-card ul { margin: 6px 0 26px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .book-card li { padding-left: 20px; position: relative; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+  .book-card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 2px; background: var(--c); border-radius: 2px; }
+  .book-card .btn { margin-top: auto; align-self: flex-start; }
+  .book-alt { margin-top: 28px; font-size: 15px; color: var(--ink-soft); }
+  .book-alt a { color: var(--ink); border-bottom: 1px solid var(--hairline-strong); }
+
+  /* Footer */
+  .footer { background: var(--black); color: rgba(255,255,255,0.75); padding: clamp(40px, 4vw, 56px) 0 clamp(28px, 3vw, 40px); }
+  .footer-row { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-start; }
+  .footer img { height: 22px; width: auto; opacity: 0.9; }
+  .footer p { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.6); max-width: 40ch; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .footer a { color: rgba(255,255,255,0.78); transition: color 180ms var(--ease); }
+  .footer a:hover { color: var(--white); }
+  .footer-bottom { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+  /* Fade-in */
+  .reveal { opacity: 0; transition: opacity 450ms var(--ease); }
+  .reveal.is-in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transition: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chev" viewBox="0 0 806 1352"><path d="M0 0H415L806 676L415 1352H0L391 676Z" fill="currentColor"/></symbol>
+</svg>
+
+<nav class="nav" id="siteNav">
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <a href="/" aria-label="AIHLPR home"><img src="../assets/aihlpr-logo.svg" alt="AIHLPR"></a>
+      <span class="nav-crumb">Cloud Expo</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#aihlpr" class="hide-sm">AIHLPR</a>
+      <a href="#book" class="cta">Book a call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <header class="hero">
+    <svg class="hero-chev" viewBox="0 0 806 1352" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M0 0H415L806 676L415 1352H0L391 676Z" fill="#F2F6FE"/></svg>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-rule"></div>
+        <div class="isync" aria-label="InfraSync"><svg aria-hidden="true" style="color:var(--c)"><use href="#chev"/></svg>nfra<b>S</b>ync</div>
+        <div><span class="label-mono"><span class="dot"></span>Great to meet you at Cloud Expo</span></div>
+        <h1>Your cloud, watched <em>24/7.</em></h1>
+        <p class="standfirst">One read-only connection. Every resource, every change, every cost, and the fix written for you. <strong>Up to 35% off the monthly cloud bill.</strong></p>
+        <div class="btn-row">
+          <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
+          <a class="btn btn-ghost" href="#how">See how it works</a>
+        </div>
+        <div class="hero-facts">
+          <span>Read-only by design</span>
+          <span>AWS + Google Cloud</span>
+          <span>Live in an afternoon</span>
+        </div>
+      </div>
+
+      <div class="preview reveal" role="img" aria-label="InfraSync dashboard preview showing open drift changes and identified monthly savings">
+        <div class="pv-bar"><i></i><i></i><i></i><span>infrasync.app / dashboard</span></div>
+        <div class="pv-body">
+          <div class="pv-title"><h4>What needs your attention</h4><small>Example · 240 resources</small></div>
+          <div class="pv-list">
+            <div class="pv-row">
+              <span class="ic" style="background:var(--red)"></span>
+              <div><b>Port 22 opened on sg-app-prod</b><p>Changed in the console 40 seconds ago, outside the approved baseline.</p></div>
+              <div class="act"><em class="on">Revert</em><em>Approve</em></div>
+            </div>
+            <div class="pv-row">
+              <span class="ic" style="background:var(--amber)"></span>
+              <div><b>2 GPU instances idle since August</b><p>CloudWatch utilisation under 2% for 90 days. AI remediation plan ready.</p></div>
+              <div class="act"><em>Plan</em></div>
+            </div>
+            <div class="pv-row">
+              <span class="ic" style="background:var(--c)"></span>
+              <div><b>Terraform generated from the live account</b><p>Pull request opened on GitHub, waiting for your merge.</p></div>
+              <div class="act"><em>View PR</em></div>
+            </div>
+          </div>
+          <div class="pv-save">
+            <div class="num"><small>Identified monthly savings</small>&euro;3,280</div>
+            <div class="pv-bars">
+              <div>Right-sizing<span style="--w:78%"></span></div>
+              <div>Idle compute<span style="--w:56%"></span></div>
+              <div>Storage policy<span style="--w:31%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- How -->
+  <section class="block" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>How it works</span>
+          <h2>Capture, watch, save.</h2>
+        </div>
+        <div class="s-lead">
+          <p>InfraSync is one AI layer above your cloud accounts. It brings MLOps, DevOps and FinOps together, so the inventory, the code, the changes and the bill finally tell the same story.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="label-mono">01 · Morning</span>
+          <h3>Capture</h3>
+          <p>Connect an AWS account with a read-only role. InfraSync reads every resource in every region and writes it down as clean Terraform, which you approve as your baseline.</p>
+        </div>
+        <div class="step reveal">
+          <span class="label-mono">02 · Every day after</span>
+          <h3>Watch</h3>
+          <p>When anything changes, your team gets one email within seconds: what changed, who did it, and three choices. Approve, revert or ignore. Nothing closes until a person decides.</p>
+        </div>
+        <div class="step reveal">
+          <span class="label-mono">03 · By Friday</span>
+          <h3>Save</h3>
+          <p>A plain-English cost view shows what is idle, oversized or kept forever, with the evidence behind each finding and an AI plan with the exact commands to fix it.</p>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="reveal"><b>Up to 35%</b><span>off monthly infrastructure spend</span></div>
+        <div class="reveal"><b>~40 sec</b><span>from a console change to an alert in your inbox</span></div>
+        <div class="reveal"><b>1</b><span>read-only connection feeds every job</span></div>
+        <div class="reveal"><b>90 days</b><span>of change history, ready for the next security questionnaire</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="block is-surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>What teams tell us</span>
+          <h2>What changes in the first week.</h2>
+        </div>
+        <div class="s-lead"><p>InfraSync starts from your account as it actually is. You do not need infrastructure-as-code, a DevOps team or a FinOps practice to begin.</p></div>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><div class="quote">"I finally know what's in the account."</div><p>One scan across every region and service, with a resource count per service.</p></div>
+        <div class="feature reveal"><div class="quote">"The Terraform is real now."</div><p>Generated from the live account, pinned versions, encrypted state backend, opened as a pull request you merge.</p></div>
+        <div class="feature reveal"><div class="quote">"Nothing changes without someone saying yes."</div><p>Every drift item stays open until a person approves, reverts or ignores it. CI roles are filtered out, so no false alarms.</p></div>
+        <div class="feature reveal"><div class="quote">"I heard about it in seconds."</div><p>Live drift through CloudTrail and EventBridge, batched to one email per change burst. One apply is one alert.</p></div>
+        <div class="feature reveal"><div class="quote">"The cost review was honest."</div><p>Findings grouped by what they need from you, ordered by severity, and marked unpriced when there is no credible figure.</p></div>
+        <div class="feature reveal"><div class="quote">"The auditor got a link."</div><p>Versioned baselines, every decision and a 90-day log of who did what, in one place for SOC 2 and ISO 27001.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who -->
+  <section class="block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Who it's for</span>
+          <h2>From the first engineer to the platform team.</h2>
+        </div>
+        <div class="s-lead"><p>Plans start from $53 per connected account a month. AWS today for Terraform, drift and cost; Google Cloud for cost, with Azure next.</p></div>
+      </div>
+      <table class="who">
+        <thead><tr><th>Team</th><th>Where they are</th><th>What InfraSync gives them</th></tr></thead>
+        <tbody>
+          <tr class="reveal"><td>AI-native startups</td><td>Account set up by hand, credits running out, no infra specialist yet.</td><td>Terraform from one scan, cost findings in plain English, and the change log your first enterprise customer will ask for.</td></tr>
+          <tr class="reveal"><td>Platform and DevOps leads</td><td>Console changes keep breaking the Terraform; the monthly review is manual.</td><td>A baseline with approve, revert or ignore on every change, and live alerts that skip your CI roles.</td></tr>
+          <tr class="reveal"><td>Agencies and MSPs</td><td>The same review, across many client accounts.</td><td>One organisation, many accounts, with schedules and alert lists per account.</td></tr>
+          <tr class="reveal"><td>Teams facing SOC 2 or ISO 27001</td><td>"Show us the approved state and who changed what."</td><td>Versioned baselines and a 90-day log, already there when the questionnaire arrives.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AIHLPR -->
+  <div class="aihlpr-rule" aria-hidden="true"></div>
+  <section class="block aihlpr" id="aihlpr">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>From the team behind InfraSync</span>
+          <h2>AIHLPR makes AI part of how your business works.</h2>
+        </div>
+        <div class="s-lead">
+          <p>InfraSync is one example of what we do. AIHLPR is an AI transformation partner from Amsterdam: we design and deliver AI applications and intelligent workflows for scale-ups and established organisations, from one use case to the whole business.</p>
+          <p>If something you saw at Cloud Expo sparked an idea, we are happy to talk it through.</p>
+        </div>
+      </div>
+      <div class="svc">
+        <a href="../capabilities/ai-applications-and-platforms.html" class="reveal" style="--acc:#E91E63">
+          <span class="label-mono"><span class="dot"></span>Service</span>
+          <h3>AI Applications &amp; Platforms</h3>
+          <p>Products and internal tools with AI at the centre, shaped to the work your people already do.</p>
+          <span class="more">Explore &rarr;</span>
+        </a>
+        <a href="../capabilities/ai-workflow-infrastructure.html" class="reveal" style="--acc:#9B59B6">
+          <span class="label-mono"><span class="dot"></span>Service</span>
+          <h3>Intelligent Systems &amp; Workflows</h3>
+          <p>AI agents and workflows that connect to the systems you already run, so work moves on its own.</p>
+          <span class="more">Explore &rarr;</span>
+        </a>
+      </div>
+      <div class="aihlpr-foot">
+        <a class="btn btn-ghost js-book" href="#book" data-topic="AIHLPR intro">Book an intro with AIHLPR &rarr;</a>
+        <p><a href="/#work" style="border-bottom:1px solid rgba(255,255,255,0.3)">See our case studies</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book -->
+  <section class="block is-surface" id="book">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Next step</span>
+          <h2>Pick the call that fits.</h2>
+        </div>
+        <div class="s-lead"><p>Both are free, 30 minutes, on video. Choose a time that suits you and we will send the invite straight away.</p></div>
+      </div>
+      <div class="book-grid">
+        <div class="book-card is-main">
+          <span class="label-mono"><span class="dot"></span>InfraSync</span>
+          <h3>Onboarding call</h3>
+          <ul>
+            <li>We connect your first AWS or Google Cloud account together, read-only.</li>
+            <li>You see your full inventory, open drift and first savings on the call.</li>
+            <li>We agree the alerts and schedules that suit your team.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book onboarding &rarr;</a>
+        </div>
+        <div class="book-card">
+          <span class="label-mono"><span class="dot" style="background:var(--ink)"></span>AIHLPR</span>
+          <h3>Intro call</h3>
+          <ul>
+            <li>Tell us where AI could help your business, or where a pilot has stalled.</li>
+            <li>We share how similar teams approached it and what it took.</li>
+            <li>You leave with a clear next step, whether or not we work together.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book an intro &rarr;</a>
+        </div>
+      </div>
+      <p class="book-alt">Prefer email? Write to <a href="mailto:brinda@moralitybytes.eu?subject=Cloud%20Expo%20follow-up">brinda@moralitybytes.eu</a>, or try InfraSync yourself at <a href="https://infrasync.app" target="_blank" rel="noopener">infrasync.app</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <img src="../assets/aihlpr-logo-light.svg" alt="AIHLPR">
+        <p>AI transformation partner. Making AI part of how organisations work, from one use case to the whole organisation.</p>
+      </div>
+      <ul>
+        <li><a href="/">aihlpr.com</a></li>
+        <li><a href="https://infrasync.app" target="_blank" rel="noopener">infrasync.app</a></li>
+        <li><a href="mailto:brinda@moralitybytes.eu">brinda@moralitybytes.eu</a></li>
+        <li>Wibautstraat 129, Amsterdam</li>
+      </ul>
+    </div>
+    <div class="footer-bottom">&copy; 2026 AIHLPR &middot; InfraSync at Cloud Expo</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
