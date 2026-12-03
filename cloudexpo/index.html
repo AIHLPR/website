@@ -307,6 +307,27 @@
   .plan .was { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
   .plans-note { margin-top: 22px; font-size: 13.5px; color: var(--ink-muted); }
 
+  /* Azure early access dialog */
+  dialog.signup { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 16px; box-shadow: 0 40px 80px -30px rgba(12,12,12,0.45); color: var(--ink); }
+  dialog.signup::backdrop { background: rgba(12,12,12,0.45); backdrop-filter: blur(2px); }
+  .signup-inner { padding: 30px 28px 26px; position: relative; }
+  .signup-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+  .signup .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; font-size: 22px; line-height: 1; color: var(--ink-muted); cursor: pointer; }
+  .signup .x:hover { background: var(--surface); color: var(--ink); }
+  .signup .label-mono { color: var(--c); margin-bottom: 12px; }
+  .signup h3 { font-size: 24px; margin-bottom: 8px; padding-right: 30px; }
+  .signup p { font-size: 15px; margin-bottom: 20px; }
+  .signup label { display: block; font-family: var(--font-display); font-weight: 500; font-size: 13.5px; margin: 0 0 6px; }
+  .signup input { width: 100%; font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid var(--hairline-strong); border-radius: 10px; margin-bottom: 14px; background: var(--white); color: var(--ink); }
+  .signup input:focus { outline: 2px solid var(--c); outline-offset: 1px; border-color: transparent; }
+  .signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .signup .btn { width: 100%; justify-content: center; margin-top: 4px; cursor: pointer; }
+  .signup .btn[disabled] { opacity: .6; cursor: progress; }
+  .signup .fine { font-size: 12.5px; color: var(--ink-muted); margin: 14px 0 0; line-height: 1.5; }
+  .signup .err { color: #B42318; font-size: 14px; margin: 0 0 12px; min-height: 0; }
+  .signup .done { text-align: left; }
+  .signup .done .tick { width: 44px; height: 44px; border-radius: 999px; background: var(--c-soft); color: var(--c); display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
+
   /* Fade-in */
   .reveal { opacity: 0; transition: opacity 450ms var(--ease); }
   .reveal.is-in { opacity: 1; }
@@ -351,7 +372,7 @@
           <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
           <a class="btn btn-ghost" href="#aihlpr">Book an intro with AIHLPR</a>
         </div>
-        <p class="azure-note">On Microsoft Azure? <a href="mailto:brinda@moralitybytes.eu?subject=Azure%20early%20access%20(Cloud%20Expo)&amp;body=Company%3A%0AHow%20many%20Azure%20subscriptions%20(yours%20or%20your%20clients)%3A%0A">Join Azure early access &rarr;</a></p>
+        <p class="azure-note">On Microsoft Azure? <a href="#azure-early-access" data-open="azure">Join Azure early access &rarr;</a></p>
         <div class="hero-facts">
           <span>Read-only by design</span>
           <span>AWS &amp; Google Cloud today</span>
@@ -496,7 +517,7 @@
           <span class="label-mono"><span class="dot"></span>Who it's for</span>
           <h2>From the first engineer to the platform team.</h2>
         </div>
-        <div class="s-lead"><p>AWS today for code, changes and cost. Google Cloud for cost. Azure cost analysis is in early access: <a href="mailto:brinda@moralitybytes.eu?subject=Azure%20early%20access%20(Cloud%20Expo)&amp;body=Company%3A%0AHow%20many%20Azure%20subscriptions%20(yours%20or%20your%20clients)%3A%0A" style="color:var(--c);border-bottom:1px solid currentColor">ask to join</a>.</p></div>
+        <div class="s-lead"><p>AWS today for code, changes and cost. Google Cloud for cost. Azure cost analysis is in early access: <a href="#azure-early-access" data-open="azure" style="color:var(--c);border-bottom:1px solid currentColor">ask to join</a>.</p></div>
       </div>
       <table class="who">
         <thead><tr><th>Team</th><th>Where they are</th><th>What InfraSync gives them</th></tr></thead>
@@ -519,7 +540,7 @@
           <span class="label-mono"><span class="dot"></span>Pricing</span>
           <h2>Simple plans, priced per month.</h2>
         </div>
-        <div class="s-lead"><p>Every plan connects read-only and generates Terraform from your live account. Pay monthly, or yearly at the same rate with nothing to renegotiate.</p></div>
+        <div class="s-lead"><p>Every plan connects read-only and maps your live account. Billed monthly. Change or downgrade your plan any time.</p></div>
       </div>
 
       <div class="offer reveal">
@@ -542,7 +563,7 @@
             <li>1 cloud account, 1 user</li>
             <li>2 scans a month</li>
             <li>Core services: EC2, S3, VPC, RDS, IAM and more</li>
-            <li>Terraform and state files to download</li>
+            <li>A full map of what runs in your account</li>
           </ul>
           <a class="btn btn-ghost" href="https://infrasync.app/subscribe" target="_blank" rel="noopener">Start free</a>
         </div>
@@ -709,6 +730,71 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
     els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+<dialog class="signup" id="azureDialog" aria-labelledby="azTitle">
+  <div class="signup-inner">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="az-form-wrap">
+      <span class="label-mono"><span class="dot"></span>Azure early access</span>
+      <h3 id="azTitle">Get InfraSync on your Azure.</h3>
+      <p>Leave your details and we will contact you to set up read-only cost analysis on your Azure subscription. You will get a confirmation email straight away.</p>
+      <form id="azureForm" novalidate>
+        <label for="azName">Name</label>
+        <input id="azName" name="name" autocomplete="name" required maxlength="80">
+        <label for="azCompany">Company</label>
+        <input id="azCompany" name="company" autocomplete="organization" required maxlength="120">
+        <label for="azEmail">Work email</label>
+        <input id="azEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        <div class="hp" aria-hidden="true"><label for="azWebsite">Website</label><input id="azWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="azErr" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Request early access &rarr;</button>
+        <p class="fine">We use these details only to contact you about InfraSync and AIHLPR. Reply to any email from us to have them removed.</p>
+      </form>
+    </div>
+    <div class="done" hidden>
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <h3>Thanks, you are on the list.</h3>
+      <p>We have sent a confirmation to <b id="azDoneEmail"></b> and will be in touch shortly.</p>
+      <button class="btn btn-ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var API = 'https://srtp.aihlpr.com/expo-api/signup';
+    var dlg = document.getElementById('azureDialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return; // very old browsers keep the plain link
+    var form = document.getElementById('azureForm');
+    var err = document.getElementById('azErr');
+    var wrap = dlg.querySelector('.az-form-wrap');
+    var done = dlg.querySelector('.done');
+    var btn = form.querySelector('button[type=submit]');
+    function open(e) { if (e) e.preventDefault(); dlg.showModal(); setTimeout(function () { document.getElementById('azName').focus(); }, 30); }
+    document.querySelectorAll('[data-open="azure"]').forEach(function (a) { a.addEventListener('click', open); });
+    dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    if (location.hash === '#azure-early-access') open();
+    function showErr(m) { err.textContent = m; err.hidden = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var d = { name: form.name.value.trim(), company: form.company.value.trim(), email: form.email.value.trim(), website: form.website.value, source: 'azure-early-access' };
+      if (!d.name || !d.company) return showErr('Please fill in your name and company.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return showErr('Please enter a valid email address.');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok) {
+            document.getElementById('azDoneEmail').textContent = d.email;
+            wrap.hidden = true; done.hidden = false; form.reset();
+          } else { showErr((j && j.error) || 'Something went wrong. Please email brinda@aihlpr.com.'); }
+        })
+        .catch(function () { showErr('Could not send. Please check your connection, or email brinda@aihlpr.com.'); })
+        .then(function () { btn.disabled = false; btn.innerHTML = 'Request early access &rarr;'; });
+    });
+    dlg.addEventListener('close', function () { if (!done.hidden) { done.hidden = true; wrap.hidden = false; } });
   })();
 </script>
 </body>
