@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Expo · InfraSync by AIHLPR</title>
+<meta name="description" content="Met us at Cloud Expo? InfraSync watches your cloud 24/7 from one read-only connection: every resource, every change, every cost, and the fix written for you. Book an onboarding call.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIHLPR">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="InfraSync at Cloud Expo · First month free on any plan for participants">
+<meta property="og:description" content="One read-only connection. Every resource, every change, every cost, and the fix written for you. Up to 35% off the cloud bill.">
+<meta property="og:url" content="https://aihlpr.com/infrasync/">
+<meta property="og:image" content="https://aihlpr.com/infrasync/og-cloudexpo-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="InfraSync at Cloud Expo: First month free on any plan for participants">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="InfraSync at Cloud Expo · First month free on any plan for participants">
+<meta name="twitter:description" content="One read-only connection. Every resource, every change, every cost, and the fix written for you.">
+<meta name="twitter:image" content="https://aihlpr.com/infrasync/og-cloudexpo-v2.png">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://aihlpr.com/infrasync/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>
+  :root {
+    --c:#2563EB; --c-soft:#EEF3FE;
+    --pink:#E91E63; --magenta:#CC418C; --purple:#9B59B6;
+    --lavender:#7E6CE0; --sky:#5794EA; --blue:#3478E5; --teal:#1D9E75;
+    --amber:#C77A12; --red:#D2343A;
+    --ink:#1F1F1F; --ink-soft:#4A4A4A; --ink-muted:#8A8A8A;
+    --white:#FFFFFF; --black:#0C0C0C;
+    --surface:#F8F8F6; --surface-2:#FAFAF8;
+    --hairline:rgba(31,31,31,0.10);
+    --hairline-strong:rgba(31,31,31,0.20);
+    --gradient: linear-gradient(90deg,#E91E63 0%,#CC418C 25%,#9B59B6 50%,#7E6CE0 70%,#5794EA 85%,#3478E5 100%);
+    --font-display:"Poppins", system-ui, sans-serif;
+    --font-body:"Roboto", system-ui, sans-serif;
+    --font-mono:"JetBrains Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(0.22, 1, 0.36, 1);
+    --container:1240px;
+    --gutter:clamp(20px, 4.5vw, 56px);
+    }
+  * { box-sizing: border-box; }
+  section[id], header[id] { scroll-margin-top: 80px; }
+  html, body {
+    margin: 0; padding: 0; background: var(--white); color: var(--ink);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--white); }
+  a { color: inherit; text-decoration: none; }
+  img, svg { max-width: 100%; display: block; }
+  .container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display); margin: 0;
+    letter-spacing: -0.025em; line-height: 1.1;
+    font-weight: 600; color: var(--ink); text-wrap: balance;
+  }
+  p { margin: 0 0 18px; color: var(--ink-soft); }
+  p:last-child { margin-bottom: 0; }
+  p b, p strong { color: var(--ink); font-weight: 600; }
+  .label-mono {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .label-mono .dot { width: 6px; height: 6px; border-radius: 999px; background: var(--c); display: inline-block; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 999px;
+    font-family: var(--font-display); font-weight: 500; font-size: 15px;
+    border: 1px solid var(--ink);
+    transition: background 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--c); border-color: var(--c); color: var(--white); }
+  .btn-primary:hover { background: #1D4FD0; border-color: #1D4FD0; }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--white); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Nav */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; height: 64px; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .nav-logo { display: inline-flex; align-items: center; gap: 12px; }
+  .nav-logo img { height: 22px; width: auto; }
+  .nav-crumb {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted);
+    border-left: 1px solid var(--hairline); padding-left: 14px; margin-left: 4px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--ink-soft); }
+  .nav-links a { transition: color 180ms var(--ease); white-space: nowrap; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .cta {
+    padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px;
+    color: var(--ink); font-size: 13px;
+    transition: background 180ms var(--ease), color 180ms var(--ease);
+  }
+  .nav-links .cta:hover { background: var(--ink); color: var(--white); }
+  @media (max-width: 760px) {
+    .nav-crumb, .nav-links .hide-sm { display: none; }
+  }
+  main { padding-top: 64px; }
+
+  /* InfraSync wordmark */
+  .isync { display: inline-flex; align-items: center; gap: 2px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+  .isync svg { width: 0.62em; height: 0.78em; }
+  .isync b { color: var(--c); font-weight: 600; }
+
+  /* Hero */
+  .hero { padding: clamp(56px, 8vw, 120px) 0 clamp(56px, 7vw, 104px); border-bottom: 1px solid var(--hairline); position: relative; overflow: hidden; }
+  .hero-chev { position: absolute; right: -6%; top: 0; height: 100%; width: auto; opacity: 1; pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(36px, 5vw, 72px); align-items: center; }
+  @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr; } }
+  .hero-rule { height: 2px; width: 64px; border-radius: 999px; background: var(--gradient); margin-bottom: 26px; }
+  .hero .isync { font-size: 26px; margin-bottom: 26px; }
+  .hero .label-mono { color: var(--c); margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(42px, 6.2vw, 78px); letter-spacing: -0.035em; line-height: 1.0; margin-bottom: 26px; }
+  .hero h1 em { font-style: normal; color: var(--c); }
+  .hero .standfirst { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-soft); line-height: 1.5; max-width: 52ch; margin-bottom: 32px; }
+  .hero .standfirst strong { color: var(--ink); }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 28px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; }
+  .azure-note { margin: 22px 0 0; font-size: 15px; color: var(--ink-soft); }
+  .azure-note a { color: var(--c); font-weight: 500; border-bottom: 1px solid currentColor; }
+  .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-facts span::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--c); }
+
+  /* Product preview */
+  .preview {
+    background: var(--white); border: 1px solid var(--hairline-strong); border-radius: 16px;
+    box-shadow: 0 40px 80px -48px rgba(37,99,235,0.45), 0 2px 0 rgba(31,31,31,0.02);
+    overflow: hidden; font-size: 13px;
+  }
+  .pv-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--hairline); background: var(--surface-2); }
+  .pv-bar i { width: 9px; height: 9px; border-radius: 999px; background: #E3E3E0; display: block; }
+  .pv-bar span { margin-left: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
+  .pv-body { padding: 18px 20px 20px; }
+  .pv-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .pv-title h4 { font-size: 17px; }
+  .pv-title small { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+  .pv-list { border: 1px solid var(--hairline); border-radius: 10px; }
+  .pv-row { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: start; padding: 11px 14px; border-bottom: 1px solid var(--hairline); }
+  .pv-row:last-child { border-bottom: 0; }
+  .pv-row .ic { width: 10px; height: 10px; border-radius: 999px; margin-top: 6px; }
+  .pv-row b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 13.5px; color: var(--ink); line-height: 1.35; }
+  .pv-row p { font-size: 12px; line-height: 1.45; margin: 2px 0 0; color: var(--ink-muted); }
+  .pv-row .act { display: flex; gap: 6px; }
+  .pv-row .act em { font-style: normal; font-size: 11px; font-family: var(--font-mono); padding: 3px 8px; border: 1px solid var(--hairline-strong); border-radius: 999px; color: var(--ink-soft); }
+  .pv-row .act em.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .pv-save { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding: 14px; border: 1px solid var(--hairline); border-radius: 10px; }
+  .pv-save .num { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.03em; line-height: 1; }
+  .pv-save .num small { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.12em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 6px; }
+  .pv-bars { display: flex; flex-direction: column; gap: 7px; }
+  .pv-bars div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: center; font-size: 11px; color: var(--ink-muted); }
+  .pv-bars div span { height: 6px; border-radius: 999px; background: var(--c-soft); position: relative; overflow: hidden; }
+  .pv-bars div span::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); border-radius: 999px; }
+  @media (max-width: 520px) { .pv-row .act { display: none; } .pv-row { grid-template-columns: 18px 1fr; } }
+
+  /* Sections */
+  section.block { padding: clamp(64px, 8vw, 112px) 0; border-bottom: 1px solid var(--hairline); }
+  section.block.is-surface { background: var(--surface-2); }
+  .section-head { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); margin-bottom: clamp(36px, 4vw, 56px); align-items: start; }
+  @media (max-width: 760px) { .section-head { grid-template-columns: 1fr; gap: 16px; } }
+  .section-head .label-mono { margin-bottom: 14px; }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.08; max-width: 20ch; }
+  .section-head .s-lead { font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--ink-soft); max-width: 56ch; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+  .step { padding: 28px 28px 8px 0; position: relative; }
+  .step + .step { padding-left: 28px; border-left: 1px solid var(--hairline); }
+  @media (max-width: 860px) { .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid var(--hairline); } }
+  .step .label-mono { color: var(--c); margin-bottom: 16px; }
+  .step h3 { font-size: 24px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+  .step h3 svg { width: 12px; height: 16px; }
+
+  /* MSP + hosters */
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+  .duo-card { display: flex; flex-direction: column; padding: clamp(26px, 3vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); }
+  .duo-card .label-mono { margin-bottom: 14px; }
+  .duo-card h3 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 14px; }
+  .duo-card ul { margin: 0 0 26px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .duo-card li { position: relative; padding-left: 20px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55; }
+  .duo-card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 2px; border-radius: 2px; background: var(--c); }
+  .duo-card .btn { margin-top: auto; align-self: flex-start; white-space: normal; }
+
+  /* Paths */
+  .paths { display: grid; grid-template-columns: 1fr; gap: 12px; scroll-margin-top: 88px; }
+  .path-card { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 24px 26px; text-align: left; border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); color: var(--ink); transition: border-color 180ms var(--ease), background 180ms var(--ease); }
+  .path-card:hover { border-color: var(--ink-muted); }
+  .path-card:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+  .path-card[aria-expanded="true"] { border-color: var(--c); background: var(--c-soft); box-shadow: inset 0 0 0 1px var(--c); }
+  .path-who { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 2.2vw, 27px); line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+  .path-for { font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); padding-bottom: 12px; border-bottom: 1px solid var(--hairline); width: 100%; }
+  .path-card[aria-expanded="true"] .path-who { color: var(--c); }
+  .path-card[aria-expanded="true"] .path-for { border-bottom-color: color-mix(in oklab, var(--c) 25%, transparent); }
+  .path-line { padding-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink); }
+  .path-more { margin-top: auto; padding-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--c); }
+  .path-more::after { content: " \2193"; display: inline-block; transition: transform 220ms var(--ease); }
+  .path-card[aria-expanded="true"] .path-more::after { transform: rotate(180deg); }
+  .path-panel { padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: var(--surface-2); scroll-margin-top: 80px; }
+  .panel-head { max-width: 62ch; margin-bottom: clamp(24px, 3vw, 36px); }
+  .panel-head h3 { font-size: clamp(22px, 2.4vw, 30px); margin-bottom: 12px; }
+  .panel-head p { margin: 0 0 10px; }
+  .panel-head p:last-child { margin-bottom: 0; }
+  .path-panel .plans-note { margin-bottom: 0; }
+  @media (max-width: 860px) { .path-panel { padding: 22px 12px 12px; } .panel-head { padding: 0 8px; } }
+  .paths.is-enhanced .path-panel { display: none; }
+  .paths.is-enhanced .path-panel.is-open { display: block; }
+  @media (min-width: 861px) {
+    .paths.is-enhanced { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .paths.is-enhanced .path-card { grid-row: 1; }
+    .paths.is-enhanced .path-panel { grid-column: 1 / -1; grid-row: 2; margin-top: 4px; }
+  }
+
+  /* Partners */
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 980px) { .trio { grid-template-columns: 1fr; } }
+  .trio .duo-card ul { margin-bottom: 0; }
+  .trio .duo-card p { margin: 0 0 12px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.55; }
+  .trio .duo-card p:last-child { margin-bottom: 0; }
+  .perks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--ink); }
+  @media (max-width: 860px) { .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .perks { grid-template-columns: 1fr; } }
+  .perks h4 { font-size: 17px; margin-bottom: 8px; }
+  .perks p { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+  .partner-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: clamp(36px, 4vw, 52px); }
+  .partner-cta p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+  .partner-cta .btn { white-space: normal; height: auto; min-height: 48px; padding-top: 12px; padding-bottom: 12px; line-height: 1.3; }
+  .aihlpr .partner-cta { margin-top: clamp(28px, 3vw, 40px); }
+  .aihlpr .partner-cta p { color: rgba(255,255,255,0.7); }
+  .partner-cta p a { border-bottom: 1px solid currentColor; }
+
+  /* Features */
+  .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; }
+  @media (max-width: 980px) { .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .features { grid-template-columns: 1fr; } }
+  .feature { background: var(--white); padding: 28px 26px; transition: background 180ms var(--ease); }
+  .feature:hover { background: var(--surface-2); }
+  .feature .quote { font-family: var(--font-display); font-weight: 500; font-size: 18px; line-height: 1.35; letter-spacing: -0.015em; color: var(--ink); margin-bottom: 12px; }
+  .feature .quote::before { content: ""; display: block; width: 18px; height: 2px; background: var(--c); margin-bottom: 18px; border-radius: 2px; }
+  .feature p { font-size: 14.5px; line-height: 1.6; }
+
+  /* Who */
+  .who { width: 100%; border-collapse: collapse; }
+  .who th, .who td { text-align: left; vertical-align: top; padding: 20px 18px 20px 0; border-bottom: 1px solid var(--hairline); }
+  .who th { font-family: var(--font-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-muted); border-bottom-color: var(--ink); padding-top: 0; }
+  .who td:first-child { font-family: var(--font-display); font-weight: 500; color: var(--ink); width: 30%; }
+  .who td { color: var(--ink-soft); font-size: 15px; line-height: 1.55; }
+  @media (max-width: 760px) {
+    .who thead { display: none; }
+    .who tr { display: block; padding: 18px 0; border-bottom: 1px solid var(--hairline); }
+    .who td { display: block; padding: 4px 0; border: 0; width: auto !important; }
+  }
+
+  /* Numbers strip */
+  .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(40px, 5vw, 64px); padding-top: 28px; border-top: 1px solid var(--hairline); }
+  @media (max-width: 860px) { .numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .numbers b { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3.4vw, 44px); letter-spacing: -0.035em; line-height: 1; color: var(--ink); margin-bottom: 10px; }
+  .numbers span { font-size: 14px; color: var(--ink-soft); line-height: 1.5; display: block; max-width: 24ch; }
+
+  /* AIHLPR */
+  .aihlpr { background: var(--black); color: rgba(255,255,255,0.78); border-bottom: 0 !important; }
+  .aihlpr h2, .aihlpr h3 { color: var(--white); }
+  .aihlpr p { color: rgba(255,255,255,0.7); }
+  .aihlpr .label-mono { color: rgba(255,255,255,0.5); }
+  .aihlpr .label-mono .dot { background: var(--white); }
+  .aihlpr .s-lead { color: rgba(255,255,255,0.72); }
+  .aihlpr-rule { height: 2px; width: 100%; background: var(--gradient); }
+  .svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .svc { grid-template-columns: 1fr; } }
+  .svc a { display: block; padding: 28px; border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; transition: border-color 180ms var(--ease), background 180ms var(--ease); }
+  .svc a:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.03); }
+  .svc .label-mono { margin-bottom: 14px; }
+  .svc .label-mono .dot { background: var(--acc); }
+  .svc h3 { font-size: 22px; margin-bottom: 10px; }
+  .svc p { font-size: 15px; }
+  .svc .more { display: inline-block; margin-top: 16px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; color: var(--white); }
+  .aihlpr .btn-ghost { border-color: rgba(255,255,255,0.6); color: var(--white); }
+  .aihlpr .btn-ghost:hover { background: var(--white); color: var(--ink); }
+  .aihlpr-foot { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; }
+  .aihlpr-foot p { margin: 0; font-size: 14px; }
+
+  /* Book */
+  .book-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .book-grid.is-single { grid-template-columns: 1fr; }
+  .book-grid.is-single .book-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: 24px clamp(32px, 5vw, 72px); align-items: end; }
+  .book-grid.is-single .book-card ul { margin-bottom: 0; }
+  .book-act { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .book-act .book-alt { margin: 0; font-size: 14.5px; line-height: 1.55; }
+  @media (max-width: 860px) { .book-grid.is-single .book-card { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .book-grid { grid-template-columns: 1fr; } }
+  .book-card { padding: clamp(28px, 3vw, 40px); border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); display: flex; flex-direction: column; }
+  .book-card.is-main { border-color: var(--c); box-shadow: 0 30px 60px -44px rgba(37,99,235,0.6); }
+  .book-card .label-mono { margin-bottom: 16px; }
+  .book-card h3 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 12px; }
+  .book-card ul { margin: 6px 0 26px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .book-card li { padding-left: 20px; position: relative; color: var(--ink-soft); font-size: 15px; line-height: 1.5; }
+  .book-card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 2px; background: var(--c); border-radius: 2px; }
+  .book-card .btn { margin-top: auto; align-self: flex-start; }
+  .book-alt { margin-top: 28px; font-size: 15px; color: var(--ink-soft); }
+  .book-alt a { color: var(--ink); border-bottom: 1px solid var(--hairline-strong); }
+
+  /* Footer */
+  .footer { background: var(--black); color: rgba(255,255,255,0.75); padding: clamp(40px, 4vw, 56px) 0 clamp(28px, 3vw, 40px); }
+  .footer-row { display: flex; flex-wrap: wrap; gap: 20px 40px; justify-content: space-between; align-items: flex-start; }
+  .footer img { height: 22px; width: auto; opacity: 0.9; }
+  .footer p { margin-top: 14px; font-size: 13.5px; line-height: 1.55; color: rgba(255,255,255,0.6); max-width: 40ch; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .footer a { color: rgba(255,255,255,0.78); transition: color 180ms var(--ease); }
+  .footer a:hover { color: var(--white); }
+  .footer-bottom { margin-top: 32px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,0.1); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+  /* Pricing */
+  .offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; padding: 22px 26px; margin-bottom: 28px; border-radius: 14px; background: var(--c); color: var(--white); }
+  .offer .label-mono { color: rgba(255,255,255,0.75); margin-bottom: 6px; }
+  .offer .label-mono .dot { background: var(--white); }
+  .offer h3 { color: var(--white); font-size: clamp(20px, 2.2vw, 26px); }
+  .offer .btn { background: var(--white); border-color: var(--white); color: var(--c); }
+  .offer .btn:hover { background: var(--c-soft); border-color: var(--c-soft); }
+  .plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  @media (max-width: 1080px) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .plans { grid-template-columns: 1fr; } }
+  .plan { position: relative; display: flex; flex-direction: column; padding: 28px 26px 26px; border: 1px solid var(--hairline-strong); border-radius: 16px; background: var(--white); transition: border-color 180ms var(--ease), transform 180ms var(--ease); }
+  .plan:hover { border-color: var(--ink-muted); }
+  .plan h3 { font-size: 15px; font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
+  .plan .for { font-size: 15px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 22px; }
+  .plan .price { margin-top: auto; display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 3vw, 40px); letter-spacing: -0.035em; line-height: 1; color: var(--ink); }
+  .plan .price small { font-family: var(--font-body); font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+  .plan .spec { margin: 22px 0 24px; padding: 0; border-top: 1px solid var(--hairline); }
+  .plan .spec > div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; line-height: 1.4; }
+  .plan .spec dt { color: var(--ink-soft); font-weight: 400; }
+  .plan .spec dd { margin: 0; color: var(--ink); font-weight: 400; text-align: right; }
+  .plan .btn { justify-content: center; padding: 12px 16px; font-size: 14px; white-space: normal; text-align: center; }
+  @media (min-width: 1081px) { .plan .for { min-height: 68px; } }
+  .plan .was { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+  .plans-note { margin-top: 22px; font-size: 13.5px; color: var(--ink-muted); }
+
+  /* Plan comparison dialog */
+  .plans-more { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 24px 0 18px; }
+  .plans-more span { font-size: 14.5px; color: var(--ink-soft); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  dialog.compare { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 16px; box-shadow: 0 40px 80px -30px rgba(12,12,12,0.45); color: var(--ink); overflow: hidden; }
+  dialog.compare[open] { display: flex; flex-direction: column; }
+  dialog.compare::backdrop { background: rgba(12,12,12,0.45); backdrop-filter: blur(2px); }
+  .compare-inner { display: flex; flex-direction: column; min-height: 0; }
+  .compare-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid var(--hairline); }
+  .compare-head h3 { font-size: 24px; margin-bottom: 6px; }
+  .compare-head p { margin: 0; font-size: 14.5px; }
+  .compare .x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent; font-size: 24px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+  .compare .x:hover { background: var(--surface); color: var(--ink); }
+  .compare .x:focus-visible, .plans-more .btn:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+  .compare-scroll { overflow: auto; min-height: 0; }
+  .cmp { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.45; }
+  .cmp th, .cmp td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); }
+  .cmp thead th { position: sticky; top: 0; z-index: 2; background: var(--white); font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink); border-bottom: 1px solid var(--ink); }
+  .cmp tbody th { position: sticky; left: 0; z-index: 1; background: var(--white); width: 22%; font-family: var(--font-display); font-weight: 500; color: var(--ink); }
+  .cmp thead th:first-child { left: 0; z-index: 3; }
+  .cmp td { color: var(--ink-soft); }
+  .cmp .is-hl { background: var(--c-soft); }
+  .cmp thead th.is-hl { color: var(--c); background: var(--c-soft); }
+  .cmp .yes { color: var(--ink); font-weight: 500; }
+  .cmp .no { color: var(--ink-soft); }
+  .cmp tbody tr:first-child td { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--ink); }
+  .cmp .cta-row th, .cmp .cta-row td { border-bottom: 0; padding-top: 18px; padding-bottom: 22px; }
+  .cmp .cta-row .btn { height: auto; min-height: 42px; padding: 10px 16px; font-size: 14px; white-space: normal; }
+  @media (max-width: 620px) { dialog.compare { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; } .compare-head { padding: 18px 18px 14px; } .cmp tbody th { width: 140px; min-width: 140px; } }
+
+  /* Azure early access dialog */
+  dialog.signup { width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 16px; box-shadow: 0 40px 80px -30px rgba(12,12,12,0.45); color: var(--ink); }
+  dialog.signup::backdrop { background: rgba(12,12,12,0.45); backdrop-filter: blur(2px); }
+  .signup-inner { padding: 30px 28px 26px; position: relative; }
+  .signup-inner::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--c); }
+  .signup .x { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 999px; background: transparent; font-size: 22px; line-height: 1; color: var(--ink-muted); cursor: pointer; }
+  .signup .x:hover { background: var(--surface); color: var(--ink); }
+  .signup .label-mono { color: var(--c); margin-bottom: 12px; }
+  .signup h3 { font-size: 24px; margin-bottom: 8px; padding-right: 30px; }
+  .signup p { font-size: 15px; margin-bottom: 20px; }
+  .signup label { display: block; font-family: var(--font-display); font-weight: 500; font-size: 13.5px; margin: 0 0 6px; }
+  .signup input { width: 100%; font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid var(--hairline-strong); border-radius: 10px; margin-bottom: 14px; background: var(--white); color: var(--ink); }
+  .signup input:focus { outline: 2px solid var(--c); outline-offset: 1px; border-color: transparent; }
+  .signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .signup .btn { width: 100%; justify-content: center; margin-top: 4px; cursor: pointer; }
+  .signup .btn[disabled] { opacity: .6; cursor: progress; }
+  .signup .fine { font-size: 12.5px; color: var(--ink-muted); margin: 14px 0 0; line-height: 1.5; }
+  .signup .err { color: #B42318; font-size: 14px; margin: 0 0 12px; min-height: 0; }
+  .signup .done { text-align: left; }
+  .signup .done .tick { width: 44px; height: 44px; border-radius: 999px; background: var(--c-soft); color: var(--c); display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
+
+  /* Fade-in */
+  .reveal { opacity: 0; transition: opacity 450ms var(--ease); }
+  .reveal.is-in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transition: none; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chev" viewBox="0 0 806 1352"><path d="M0 0H415L806 676L415 1352H0L391 676Z" fill="currentColor"/></symbol>
+</svg>
+
+<nav class="nav" id="siteNav">
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <a href="/" aria-label="AIHLPR home"><img src="../assets/aihlpr-logo.svg" alt="AIHLPR"></a>
+      <span class="nav-crumb">Cloud Expo</span>
+    </div>
+    <div class="nav-links">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#msp" class="hide-sm">For MSPs</a>
+      <a href="#partners" class="hide-sm">Partners</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="#aihlpr" class="hide-sm">AIHLPR</a>
+      <a href="#book" class="cta">Book a call &rarr;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <!-- Hero -->
+  <header class="hero">
+    <svg class="hero-chev" viewBox="0 0 806 1352" preserveAspectRatio="xMaxYMid meet" aria-hidden="true"><path d="M0 0H415L806 676L415 1352H0L391 676Z" fill="#F2F6FE"/></svg>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-rule"></div>
+        <div class="isync" aria-label="InfraSync"><svg aria-hidden="true" style="color:var(--c)"><use href="#chev"/></svg>nfra<b>S</b>ync</div>
+        <div style="text-wrap:balance"><span class="label-mono"><span class="dot"></span>Cloud Expo exclusive &middot; First month free on every plan</span></div>
+        <h1>Your cloud, watched <em>24/7.</em></h1>
+        <p class="standfirst">One read-only connection. Every resource, every change, every cost, and the fix written for you. <strong>Up to 35% off the monthly cloud bill.</strong></p>
+        <div class="btn-row">
+          <a class="btn btn-primary js-book" href="#book" data-topic="InfraSync onboarding">Book an onboarding call &rarr;</a>
+          <a class="btn btn-ghost" href="#partners">Explore partnerships</a>
+        </div>
+        <p class="azure-note">On Microsoft Azure? <a href="#azure-early-access" data-open="azure">Join Azure early access &rarr;</a></p>
+        <div class="hero-facts">
+          <span>Read-only by design</span>
+          <span>AWS &amp; Google Cloud today</span>
+          <span>Azure in early access</span>
+        </div>
+      </div>
+
+      <div class="preview reveal" role="img" aria-label="InfraSync dashboard preview showing open drift changes and identified monthly savings">
+        <div class="pv-bar"><i></i><i></i><i></i><span>infrasync.app / dashboard</span></div>
+        <div class="pv-body">
+          <div class="pv-title"><h4>What needs your attention</h4><small>Example · 240 resources</small></div>
+          <div class="pv-list">
+            <div class="pv-row">
+              <span class="ic" style="background:var(--red)"></span>
+              <div><b>Database resized outside the approved setup</b><p>Changed by hand 40 seconds ago. Adds about $1,140 a month.</p></div>
+              <div class="act"><em class="on">Revert</em><em>Approve</em></div>
+            </div>
+            <div class="pv-row">
+              <span class="ic" style="background:var(--amber)"></span>
+              <div><b>2 GPU instances idle since August</b><p>CloudWatch utilisation under 2% for 90 days. AI remediation plan ready.</p></div>
+              <div class="act"><em>Plan</em></div>
+            </div>
+            <div class="pv-row">
+              <span class="ic" style="background:var(--c)"></span>
+              <div><b>Terraform generated from the live account</b><p>Pull request opened on GitHub, waiting for your merge.</p></div>
+              <div class="act"><em>View PR</em></div>
+            </div>
+          </div>
+          <div class="pv-save">
+            <div class="num"><small>Identified monthly savings</small>$3,280</div>
+            <div class="pv-bars">
+              <div>Right-sizing<span style="--w:78%"></span></div>
+              <div>Idle compute<span style="--w:56%"></span></div>
+              <div>Storage policy<span style="--w:31%"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- How -->
+  <section class="block" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>How it works</span>
+          <h2>Capture, watch, save.</h2>
+        </div>
+        <div class="s-lead">
+          <p>InfraSync is one AI layer above your cloud accounts. It shows what is running, what changed and what it costs, in plain English, so your team and your clients see the same picture.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="label-mono">01 · Morning</span>
+          <h3>Capture</h3>
+          <p>Connect a cloud account with read-only access. InfraSync maps every resource in every region and documents it as code, which you approve as your starting point.</p>
+        </div>
+        <div class="step reveal">
+          <span class="label-mono">02 · Every day after</span>
+          <h3>Watch</h3>
+          <p>When anything changes, your team gets one email within seconds: what changed, who did it, and three choices. Approve, revert or ignore. Nothing closes until a person decides.</p>
+        </div>
+        <div class="step reveal">
+          <span class="label-mono">03 · By Friday</span>
+          <h3>Save</h3>
+          <p>A plain-English cost view shows what is idle, oversized or kept forever, with the evidence behind each finding and an AI plan with the exact commands to fix it.</p>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="reveal"><b>Up to 35%</b><span>off monthly infrastructure spend</span></div>
+        <div class="reveal"><b>~40 sec</b><span>from a change in the cloud to an alert in your inbox</span></div>
+        <div class="reveal"><b>1</b><span>read-only connection feeds every job</span></div>
+        <div class="reveal"><b>90 days</b><span>of change history, ready for the next security questionnaire</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What you get -->
+  <section class="block is-surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>What teams tell us</span>
+          <h2>What changes in the first week.</h2>
+        </div>
+        <div class="s-lead"><p>InfraSync starts from your account as it actually is. You do not need infrastructure-as-code, a DevOps team or a FinOps practice to begin.</p></div>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><div class="quote">"I finally know what's in the account."</div><p>One scan across every region and service, with a resource count per service.</p></div>
+        <div class="feature reveal"><div class="quote">"The Terraform is real now."</div><p>Your setup documented as Terraform code, generated from the live account and handed over as a change you approve.</p></div>
+        <div class="feature reveal"><div class="quote">"Nothing changes without someone saying yes."</div><p>Every change stays open until a person approves, reverts or ignores it. Your own automation is filtered out, so routine deploys do not trigger alerts.</p></div>
+        <div class="feature reveal"><div class="quote">"I heard about it in seconds."</div><p>Live alerts within seconds, grouped so one deployment is one email. On AWS this runs through CloudTrail and EventBridge.</p></div>
+        <div class="feature reveal"><div class="quote">"The cost review was honest."</div><p>Findings grouped by what they need from you, ordered by severity, and marked unpriced when there is no credible figure.</p></div>
+        <div class="feature reveal"><div class="quote">"The auditor got a link."</div><p>Versioned baselines, every decision and a 90-day log of who did what, in one place for SOC 2 and ISO 27001.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paths -->
+  <section class="block" id="paths">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Three ways in</span>
+          <h2>How will you use InfraSync?</h2>
+        </div>
+        <div class="s-lead"><p>Pick the path that fits you. Each one opens the details you need, and nothing else.</p></div>
+      </div>
+      <div class="paths">
+        <button class="path-card" type="button" id="path-teams" aria-expanded="true" aria-controls="pricing">
+          <span class="path-who">For teams</span>
+          <span class="path-for">Startups, platform and DevOps teams running their own cloud.</span>
+          <span class="path-line">Plans from $55 a month. First month free on every plan.</span>
+          <span class="path-more">See plans</span>
+        </button>
+        <div class="path-panel is-open" id="pricing" role="region" aria-labelledby="path-teams">
+          <div class="panel-head">
+            <h3>Simple plans, priced per month.</h3>
+            <p>Every plan connects read-only and maps your live account. AWS today for code, changes and cost. Google Cloud for cost. Azure cost analysis in early access.</p>
+          </div>
+          <div class="plans">
+        <div class="plan reveal">
+          <h3>Starter</h3>
+          <p class="for">A first look at one account.</p>
+          <div class="price">$55<small>per month</small></div>
+          <dl class="spec">
+            <div><dt>Cloud bill</dt><dd>Up to $5k a month</dd></div>
+            <div><dt>Accounts</dt><dd>1</dd></div>
+            <div><dt>Users</dt><dd>1</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Pro</h3>
+          <p class="for">A small team on one account.</p>
+          <div class="price">$160<small>per month</small></div>
+          <dl class="spec">
+            <div><dt>Cloud bill</dt><dd>Up to $20k a month</dd></div>
+            <div><dt>Accounts</dt><dd>1</dd></div>
+            <div><dt>Users</dt><dd>5, with roles</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Growth</h3>
+          <p class="for">Teams who want the cloud watched around the clock.</p>
+          <div class="price">$425<small>per month</small></div>
+          <dl class="spec">
+            <div><dt>Cloud bill</dt><dd>Up to $75k a month</dd></div>
+            <div><dt>Accounts</dt><dd>4</dd></div>
+            <div><dt>Users</dt><dd>Unlimited</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a>
+        </div>
+        <div class="plan reveal">
+          <h3>Enterprise</h3>
+          <p class="for">Bigger usage, or none of these fit.</p>
+          <div class="price">Custom</div>
+          <dl class="spec">
+            <div><dt>Cloud bill</dt><dd>Any size</dd></div>
+            <div><dt>Accounts</dt><dd>5 or more</dd></div>
+            <div><dt>Users</dt><dd>Unlimited</dd></div>
+          </dl>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Talk to us</a>
+        </div>
+          </div>
+          <div class="plans-more" hidden>
+            <button class="btn btn-ghost" type="button" data-open="compare">Compare all plans &rarr;</button>
+            <span>Scans, history, services covered, alerts and support, side by side.</span>
+          </div>
+          <p class="plans-note">Prices in US dollars, excluding tax. Cloud bill is a guide to the plan that fits, not a limit. The free first month is for Cloud Expo participants and new organisations, and we set it up with you on the onboarding call. Upgrade, downgrade or change plan any time.</p>
+        </div>
+        <button class="path-card" type="button" id="path-msp" aria-expanded="false" aria-controls="msp">
+          <span class="path-who">For MSPs &amp; hosters</span>
+          <span class="path-for">IT providers, managed service providers and hosting companies.</span>
+          <span class="path-line">Every client account in one view, and a full map before any migration.</span>
+          <span class="path-more">See how it works</span>
+        </button>
+        <div class="path-panel" id="msp" role="region" aria-labelledby="path-msp">
+          <div class="panel-head">
+            <h3>A new service for your clients, from one read-only scan.</h3>
+            <p>Most of your clients run something in the cloud, and few look closely at the bill. InfraSync gives you the facts to start that conversation.</p>
+          </div>
+          <div class="duo">
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>For MSPs</span>
+          <h3>Every client account in one view.</h3>
+          <ul>
+            <li>One organisation, many client accounts, each with its own schedule and alert list.</li>
+            <li>A savings report you can take to your client: idle resources, oversized machines, things nobody switched off.</li>
+            <li>Turn it into a monthly cost check you charge for.</li>
+          </ul>
+          <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Get a free scan of one client account &rarr;</a>
+        </div>
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>For hosters</span>
+          <h3>Moving clouds? Map it first.</h3>
+          <ul>
+            <li>See everything a customer runs, documented as code, before the move starts.</li>
+            <li>Know what it costs today and where money is wasted.</li>
+            <li>Your migration plan and your sales argument in one: here is what you run, what you pay, and what it would cost with us.</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book a migration scan &rarr;</a>
+        </div>
+          </div>
+        </div>
+        <button class="path-card" type="button" id="path-partners" aria-expanded="false" aria-controls="partners">
+          <span class="path-who">For distributors &amp; partners</span>
+          <span class="path-for">Distributors, resellers, consultancies and technology vendors.</span>
+          <span class="path-line">Resell InfraSync, build it into your services or use it in your engagements.</span>
+          <span class="path-more">See partnerships</span>
+        </button>
+        <div class="path-panel" id="partners" role="region" aria-labelledby="path-partners">
+          <div class="panel-head">
+            <h3>Grow your cloud business with InfraSync.</h3>
+            <p>Whether you distribute technology, manage cloud environments or deliver cloud solutions, InfraSync can become part of what you offer your customers.</p>
+            <p>You keep the customer relationship. We bring the product, technical expertise and support behind it.</p>
+          </div>
+          <div class="trio">
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>Distributors &amp; resellers</span>
+          <h3>Expand your portfolio.</h3>
+          <p>Offer cloud cost optimisation and infrastructure intelligence alongside your existing solutions.</p>
+          <p>Benefit from partner pricing, joint demos and onboarding support.</p>
+        </div>
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>Managed service providers</span>
+          <h3>Build recurring services.</h3>
+          <p>Bring infrastructure visibility and ongoing cost optimisation into your managed cloud offering.</p>
+          <p>Create additional service revenue while helping customers reduce their cloud spend.</p>
+        </div>
+        <div class="duo-card reveal">
+          <span class="label-mono"><span class="dot"></span>Technology &amp; consulting partners</span>
+          <h3>Extend your capabilities.</h3>
+          <p>Use InfraSync in cloud assessments, migration projects and optimisation engagements, or explore integrations with your existing platforms.</p>
+        </div>
+      </div>
+      <div class="perks">
+        <div class="reveal"><h4>Partner pricing</h4><p>Commercial terms agreed around your business model and expected volume.</p></div>
+        <div class="reveal"><h4>Joint onboarding</h4><p>Hands-on support for your first customer engagements.</p></div>
+        <div class="reveal"><h4>Sales enablement</h4><p>Product demos, cloud assessments and support during customer conversations.</p></div>
+        <div class="reveal"><h4>Product collaboration</h4><p>Early access to new capabilities and opportunities to shape the roadmap.</p></div>
+      </div>
+      <div class="partner-cta">
+        <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Explore a partnership &rarr;</a>
+        <p>Or write to <a href="mailto:brinda@aihlpr.com?subject=InfraSync%20partnership">brinda@aihlpr.com</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIHLPR -->
+  <div class="aihlpr-rule" aria-hidden="true"></div>
+  <section class="block aihlpr" id="aihlpr">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>From the team behind InfraSync</span>
+          <h2>Beyond cloud infrastructure.</h2>
+        </div>
+        <div class="s-lead">
+          <p>InfraSync is one example of how we build intelligence into existing systems.</p>
+          <p>AIHLPR is an AI transformation partner. We work with organisations and technology partners to design and deliver AI applications, internal tools and intelligent workflows that fit real operational needs.</p>
+          <p>If your customers are exploring AI or you need additional technical capability to deliver an AI project, we can explore where our teams could work together.</p>
+        </div>
+      </div>
+      <div class="svc">
+        <a href="../capabilities/ai-applications-and-platforms.html" class="reveal" style="--acc:#E91E63">
+          <span class="label-mono"><span class="dot"></span>Service</span>
+          <h3>AI Applications &amp; Platforms</h3>
+          <p>Products and internal tools that bring AI into the way people already work.</p>
+          <span class="more">Explore &rarr;</span>
+        </a>
+        <a href="../capabilities/ai-workflow-infrastructure.html" class="reveal" style="--acc:#9B59B6">
+          <span class="label-mono"><span class="dot"></span>Service</span>
+          <h3>Intelligent Systems &amp; Workflows</h3>
+          <p>Intelligent workflows that connect existing systems, support decisions and reduce repetitive work while keeping people in control.</p>
+          <span class="more">Explore &rarr;</span>
+        </a>
+      </div>
+      <div class="partner-cta">
+        <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Discuss an AI implementation partnership &rarr;</a>
+        <p>Or write to <a href="mailto:brinda@aihlpr.com?subject=AIHLPR%20implementation%20partnership">brinda@aihlpr.com</a></p>
+      </div>
+      <div class="aihlpr-foot">
+        <p><a href="/#work" style="border-bottom:1px solid rgba(255,255,255,0.3)">See our case studies</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book -->
+  <section class="block" id="book">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="label-mono"><span class="dot"></span>Next step</span>
+          <h2>Book your onboarding call.</h2>
+        </div>
+        <div class="s-lead"><p>Free, 30 minutes, on video. Choose a time that suits you and we will send the invite straight away.</p></div>
+      </div>
+      <div class="book-grid is-single">
+        <div class="book-card is-main">
+          <div class="book-main">
+            <span class="label-mono"><span class="dot"></span>InfraSync</span>
+            <h3>Onboarding call</h3>
+            <ul>
+              <li>We connect your first cloud account together, read-only: AWS or Google Cloud today, Azure in early access.</li>
+              <li>You see your full inventory, open drift and first savings on the call.</li>
+              <li>As a Cloud Expo participant, your first month is free on every plan for new organisations. Change or downgrade any time.</li>
+            </ul>
+          </div>
+          <div class="book-act">
+            <a class="btn btn-primary" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Book onboarding &rarr;</a>
+            <p class="book-alt">Prefer email? Write to <a href="mailto:brinda@aihlpr.com?subject=Cloud%20Expo%20follow-up">brinda@aihlpr.com</a>, or try InfraSync yourself at <a href="https://infrasync.app" target="_blank" rel="noopener">infrasync.app</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-row">
+      <div>
+        <img src="../assets/aihlpr-logo-light.svg" alt="AIHLPR">
+        <p>AI transformation partner. Making AI part of how organisations work, from one use case to the whole organisation.</p>
+      </div>
+      <ul>
+        <li><a href="/">aihlpr.com</a></li>
+        <li><a href="https://infrasync.app" target="_blank" rel="noopener">infrasync.app</a></li>
+        <li><a href="mailto:brinda@aihlpr.com">brinda@aihlpr.com</a></li>
+        <li>Wibautstraat 129, Amsterdam</li>
+      </ul>
+    </div>
+    <div class="footer-bottom">&copy; 2026 AIHLPR &middot; InfraSync at Cloud Expo</div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('is-in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
+  (function () {
+    var wrap = document.querySelector('.paths');
+    if (!wrap) return;
+    var cards = wrap.querySelectorAll('.path-card');
+    function open(id) {
+      cards.forEach(function (c) {
+        var on = c.getAttribute('aria-controls') === id;
+        c.setAttribute('aria-expanded', on ? 'true' : 'false');
+        document.getElementById(c.getAttribute('aria-controls')).classList.toggle('is-open', on);
+      });
+    }
+    function isPanel(id) { return Array.prototype.some.call(cards, function (c) { return c.getAttribute('aria-controls') === id; }); }
+    var narrow = window.matchMedia('(max-width: 860px)');
+    // Desktop: land on the three cards so the choice stays in view. Mobile: land on the open panel.
+    function reveal(id, smooth) {
+      var target = narrow.matches ? document.getElementById(id) : wrap;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
+    wrap.classList.add('is-enhanced');
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var id = c.getAttribute('aria-controls');
+        open(id);
+        if (narrow.matches) reveal(id, true);
+      });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      if (!isPanel(id)) return;
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(id);
+        reveal(id, true);
+        history.replaceState(null, '', '#' + id);
+      });
+    });
+    function fromHash() { var h = location.hash.slice(1); if (isPanel(h)) { open(h); reveal(h, false); } }
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+    // The browser's own jump to #msp/#partners/#pricing runs after this; land on the cards again once it has.
+    window.addEventListener('load', function () { var h = location.hash.slice(1); if (isPanel(h)) setTimeout(function () { reveal(h, false); }, 0); });
+  })();
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var dlg = document.getElementById('compareDialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    document.querySelectorAll('.plans-more').forEach(function (el) { el.hidden = false; });
+    document.querySelectorAll('[data-open="compare"]').forEach(function (b) { b.addEventListener('click', function () { dlg.showModal(); }); });
+    dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  });
+</script>
+<dialog class="compare" id="compareDialog" aria-labelledby="cmpTitle">
+  <div class="compare-inner">
+    <div class="compare-head">
+      <div>
+        <h3 id="cmpTitle">Compare plans</h3>
+        <p>Prices per month in US dollars, excluding tax. Every plan connects read-only and maps your live account. Cloud Expo participants get the first month free on every plan.</p>
+      </div>
+      <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="compare-scroll">
+      <table class="cmp">
+        <caption class="sr-only">InfraSync plans compared</caption>
+        <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col" class="is-hl">Growth</th><th scope="col">Enterprise</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Monthly price</th><td>$55</td><td>$160</td><td class="is-hl">$425</td><td>Custom</td></tr>
+            <tr><th scope="row">Suits cloud bills up to</th><td>$5k a month</td><td>$20k a month</td><td class="is-hl">$75k a month</td><td>Any, priced around your usage</td></tr>
+            <tr><th scope="row">Cloud accounts</th><td>1</td><td>1</td><td class="is-hl">4</td><td>5 or more</td></tr>
+            <tr><th scope="row">Users</th><td>1</td><td>5, with roles</td><td class="is-hl">Unlimited</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Scans</th><td>5 a month</td><td>Unlimited</td><td class="is-hl">Unlimited, plus automatic and live drift alerts</td><td>As Growth</td></tr>
+            <tr><th scope="row">Change history</th><td>7 days</td><td>30 days</td><td class="is-hl">1 year</td><td>Custom</td></tr>
+            <tr><th scope="row">Services covered</th><td>Core services</td><td>Core, plus EKS, ECS, Lambda, CloudFront and more</td><td class="is-hl">Every service, including Redshift, MSK, WAF</td><td>Every service</td></tr>
+            <tr><th scope="row">Map of what runs in your account</th><td><span class="yes">Included</span></td><td><span class="yes">Included</span></td><td class="is-hl"><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+            <tr><th scope="row">GitHub pull requests and S3 remote state</th><td><span class="no" aria-label="Not included">&ndash;</span></td><td><span class="yes">Included</span></td><td class="is-hl"><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+            <tr><th scope="row">AI insights and remediation plans</th><td><span class="no" aria-label="Not included">&ndash;</span></td><td><span class="no" aria-label="Not included">&ndash;</span></td><td class="is-hl"><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+            <tr><th scope="row">Audit log</th><td><span class="no" aria-label="Not included">&ndash;</span></td><td><span class="no" aria-label="Not included">&ndash;</span></td><td class="is-hl"><span class="yes">Included</span></td><td><span class="yes">Included</span></td></tr>
+            <tr><th scope="row">Support</th><td>Email</td><td>Priority email</td><td class="is-hl">Onboarding help and chat</td><td>As Growth</td></tr>
+            <tr><th scope="row">Uptime SLA</th><td><span class="no" aria-label="Not included">&ndash;</span></td><td><span class="no" aria-label="Not included">&ndash;</span></td><td class="is-hl">99.5%</td><td>As Growth</td></tr>
+            <tr class="cta-row"><th scope="row"><span class="sr-only">Get started</span></th><td><a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a></td><td><a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a></td><td class="is-hl"><a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Claim free month</a></td><td><a class="btn btn-ghost" href="https://outlook.office.com/book/AIHLPR@moralitybytes.eu/s/yUQTA2zbLUq2XrerfPEAOA2?ismsaljsauthenabled" target="_blank" rel="noopener">Talk to us</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="signup" id="azureDialog" aria-labelledby="azTitle">
+  <div class="signup-inner">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <div class="az-form-wrap">
+      <span class="label-mono"><span class="dot"></span>Azure early access</span>
+      <h3 id="azTitle">Get InfraSync on your Azure.</h3>
+      <p>Leave your details and we will contact you to set up read-only cost analysis on your Azure subscription. You will get a confirmation email straight away.</p>
+      <form id="azureForm" novalidate>
+        <label for="azName">Name</label>
+        <input id="azName" name="name" autocomplete="name" required maxlength="80">
+        <label for="azCompany">Company</label>
+        <input id="azCompany" name="company" autocomplete="organization" required maxlength="120">
+        <label for="azEmail">Work email</label>
+        <input id="azEmail" name="email" type="email" autocomplete="email" required maxlength="254">
+        <div class="hp" aria-hidden="true"><label for="azWebsite">Website</label><input id="azWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="err" id="azErr" role="alert" hidden></p>
+        <button class="btn btn-primary" type="submit">Request early access &rarr;</button>
+        <p class="fine">We use these details only to contact you about InfraSync and AIHLPR. Reply to any email from us to have them removed.</p>
+      </form>
+    </div>
+    <div class="done" hidden>
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <h3>Thanks, you are on the list.</h3>
+      <p>We have sent a confirmation to <b id="azDoneEmail"></b> and will be in touch shortly.</p>
+      <button class="btn btn-ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var API = 'https://srtp.aihlpr.com/expo-api/signup';
+    var dlg = document.getElementById('azureDialog');
+    if (!dlg || typeof dlg.showModal !== 'function') return; // very old browsers keep the plain link
+    var form = document.getElementById('azureForm');
+    var err = document.getElementById('azErr');
+    var wrap = dlg.querySelector('.az-form-wrap');
+    var done = dlg.querySelector('.done');
+    var btn = form.querySelector('button[type=submit]');
+    function open(e) { if (e) e.preventDefault(); dlg.showModal(); setTimeout(function () { document.getElementById('azName').focus(); }, 30); }
+    document.querySelectorAll('[data-open="azure"]').forEach(function (a) { a.addEventListener('click', open); });
+    dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    if (location.hash === '#azure-early-access') open();
+    function showErr(m) { err.textContent = m; err.hidden = false; }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); err.hidden = true;
+      var d = { name: form.name.value.trim(), company: form.company.value.trim(), email: form.email.value.trim(), website: form.website.value, source: 'azure-early-access' };
+      if (!d.name || !d.company) return showErr('Please fill in your name and company.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return showErr('Please enter a valid email address.');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (j) {
+          if (j && j.ok) {
+            document.getElementById('azDoneEmail').textContent = d.email;
+            wrap.hidden = true; done.hidden = false; form.reset();
+          } else { showErr((j && j.error) || 'Something went wrong. Please email brinda@aihlpr.com.'); }
+        })
+        .catch(function () { showErr('Could not send. Please check your connection, or email brinda@aihlpr.com.'); })
+        .then(function () { btn.disabled = false; btn.innerHTML = 'Request early access &rarr;'; });
+    });
+    dlg.addEventListener('close', function () { if (!done.hidden) { done.hidden = true; wrap.hidden = false; } });
+  })();
+</script>
+</body>
+</html>
